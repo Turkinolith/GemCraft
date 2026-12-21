@@ -1,0 +1,266 @@
+{
+  "format": "GemCraft",
+  "version": 4,
+  "units": "mm",
+  "design": {
+    "title": "Manual Square",
+    "metadata": {
+      "author": "",
+      "date": "",
+      "shape": "",
+      "comments": "Reconstructed from the published manual example using gear 96, fourfold symmetry and authored girdle-edge meets.",
+      "headers": [
+        "",
+        "",
+        ""
+      ],
+      "footers": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "ri_range": null,
+      "size_range_mm": null,
+      "material": {
+        "name": "Corundum (ruby / sapphire)",
+        "ior": 1.766,
+        "dispersion_bg": 0.018,
+        "color": [
+          255,
+          255,
+          255
+        ],
+        "specific_gravity": 4.0,
+        "custom_sg": false
+      }
+    },
+    "rough_mm": [
+      12.0,
+      12.0,
+      10.0
+    ],
+    "rough_frame": [
+      {
+        "x": 1.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      {
+        "x": 0.0,
+        "y": 1.0,
+        "z": 0.0
+      },
+      {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.0
+      }
+    ],
+    "reverse_instructions": false,
+    "gear": 96,
+    "next_id": 18,
+    "tiers": [
+      {
+        "id": 1,
+        "name": "G1",
+        "instructions": "Establish the four square girdle sides.",
+        "spec": {
+          "side": "Pavilion",
+          "angle": 90.0,
+          "depth_mm": 5.0,
+          "index": 0,
+          "gear": 96,
+          "symmetry": 4
+        },
+        "facets": [
+          {
+            "id": 2,
+            "tooth": 0
+          },
+          {
+            "id": 3,
+            "tooth": 24
+          },
+          {
+            "id": 4,
+            "tooth": 48
+          },
+          {
+            "id": 5,
+            "tooth": 72
+          }
+        ],
+        "meets": [],
+        "override_depth": false
+      },
+      {
+        "id": 6,
+        "name": "P1",
+        "instructions": "Cut to the lower girdle meet and bring the pavilion to a point.",
+        "spec": {
+          "side": "Pavilion",
+          "angle": 43.0,
+          "depth_mm": 2.3222469962990684,
+          "index": 0,
+          "gear": 96,
+          "symmetry": 4
+        },
+        "facets": [
+          {
+            "id": 7,
+            "tooth": 0
+          },
+          {
+            "id": 8,
+            "tooth": 24
+          },
+          {
+            "id": 9,
+            "tooth": 48
+          },
+          {
+            "id": 10,
+            "tooth": 72
+          }
+        ],
+        "meets": [
+          {
+            "stage": 1,
+            "target": {
+              "Edge": {
+                "a": {
+                  "faces": [
+                    {
+                      "Rough": 4
+                    },
+                    {
+                      "Facet": 2
+                    },
+                    {
+                      "Facet": 3
+                    }
+                  ]
+                },
+                "b": {
+                  "faces": [
+                    {
+                      "Rough": 5
+                    },
+                    {
+                      "Facet": 2
+                    },
+                    {
+                      "Facet": 3
+                    }
+                  ]
+                },
+                "position": {
+                  "Fraction": 0.3512696658805135
+                }
+              }
+            }
+          }
+        ],
+        "override_depth": false
+      },
+      {
+        "id": 11,
+        "name": "C1",
+        "instructions": "Set the upper girdle edge using the stored meet.",
+        "spec": {
+          "side": "Crown",
+          "angle": 32.0,
+          "depth_mm": 4.1751678748602625,
+          "index": 0,
+          "gear": 96,
+          "symmetry": 4
+        },
+        "facets": [
+          {
+            "id": 12,
+            "tooth": 0
+          },
+          {
+            "id": 13,
+            "tooth": 24
+          },
+          {
+            "id": 14,
+            "tooth": 48
+          },
+          {
+            "id": 15,
+            "tooth": 72
+          }
+        ],
+        "meets": [
+          {
+            "stage": 6,
+            "target": {
+              "Edge": {
+                "a": {
+                  "faces": [
+                    {
+                      "Rough": 4
+                    },
+                    {
+                      "Facet": 2
+                    },
+                    {
+                      "Facet": 3
+                    }
+                  ]
+                },
+                "b": {
+                  "faces": [
+                    {
+                      "Facet": 2
+                    },
+                    {
+                      "Facet": 3
+                    },
+                    {
+                      "Facet": 7
+                    }
+                  ]
+                },
+                "position": {
+                  "Fraction": 0.91128818740331
+                }
+              }
+            }
+          }
+        ],
+        "override_depth": false
+      },
+      {
+        "id": 16,
+        "name": "T",
+        "instructions": "Cut the table to depth.",
+        "spec": {
+          "side": "Crown",
+          "angle": 0.0,
+          "depth_mm": 3.17527208949344,
+          "index": 0,
+          "gear": 96,
+          "symmetry": 4
+        },
+        "facets": [
+          {
+            "id": 17,
+            "tooth": 0
+          }
+        ],
+        "meets": [],
+        "override_depth": false
+      }
+    ],
+    "instruction_order": [
+      1,
+      6,
+      11,
+      16
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+Synthetic test-only DataVue corpus. Standard DBF metadata, one raw ASC STO member, one index-only record and one deleted record. Contains no original collection designs. The ASC payload is the existing generated off-tooth import fixture.

@@ -1,0 +1,8 @@
+# Source is stored with LF endings on every platform.
+* text=auto eol=lf
+# Fixtures and examples are kept byte for byte (some are checked by SHA-256).
+tests/fixtures/** -text
+assets/** -text
+*.png binary
+*.ico binary
+*.gem binary

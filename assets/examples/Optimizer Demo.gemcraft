@@ -1,0 +1,228 @@
+{
+  "format": "GemCraft",
+  "version": 3,
+  "units": "mm",
+  "design": {
+    "title": "Optimizer Demo",
+    "metadata": {
+      "author": "",
+      "date": "",
+      "shape": "",
+      "comments": "",
+      "headers": [
+        "",
+        "",
+        ""
+      ],
+      "footers": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "ri_range": null,
+      "size_range_mm": null
+    },
+    "rough_mm": [
+      10.0,
+      10.0,
+      10.0
+    ],
+    "rough_frame": [
+      {
+        "x": 1.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      {
+        "x": 0.0,
+        "y": 1.0,
+        "z": 0.0
+      },
+      {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.0
+      }
+    ],
+    "reverse_instructions": false,
+    "gear": 96,
+    "next_id": 30,
+    "tiers": [
+      {
+        "id": 1,
+        "name": "Pavilion 1",
+        "instructions": "",
+        "spec": {
+          "side": "Pavilion",
+          "angle": 90.0,
+          "depth_mm": 4.0,
+          "index": 0,
+          "gear": 96,
+          "symmetry": 8
+        },
+        "facets": [
+          {
+            "id": 2,
+            "tooth": 0
+          },
+          {
+            "id": 3,
+            "tooth": 12
+          },
+          {
+            "id": 4,
+            "tooth": 24
+          },
+          {
+            "id": 5,
+            "tooth": 36
+          },
+          {
+            "id": 6,
+            "tooth": 48
+          },
+          {
+            "id": 7,
+            "tooth": 60
+          },
+          {
+            "id": 8,
+            "tooth": 72
+          },
+          {
+            "id": 9,
+            "tooth": 84
+          }
+        ],
+        "meets": [],
+        "override_depth": false
+      },
+      {
+        "id": 10,
+        "name": "Pavilion 2",
+        "instructions": "",
+        "spec": {
+          "side": "Pavilion",
+          "angle": 42.0,
+          "depth_mm": 3.0,
+          "index": 0,
+          "gear": 96,
+          "symmetry": 8
+        },
+        "facets": [
+          {
+            "id": 11,
+            "tooth": 0
+          },
+          {
+            "id": 12,
+            "tooth": 12
+          },
+          {
+            "id": 13,
+            "tooth": 24
+          },
+          {
+            "id": 14,
+            "tooth": 36
+          },
+          {
+            "id": 15,
+            "tooth": 48
+          },
+          {
+            "id": 16,
+            "tooth": 60
+          },
+          {
+            "id": 17,
+            "tooth": 72
+          },
+          {
+            "id": 18,
+            "tooth": 84
+          }
+        ],
+        "meets": [],
+        "override_depth": false
+      },
+      {
+        "id": 19,
+        "name": "Crown 3",
+        "instructions": "",
+        "spec": {
+          "side": "Crown",
+          "angle": 36.0,
+          "depth_mm": 2.75,
+          "index": 0,
+          "gear": 96,
+          "symmetry": 8
+        },
+        "facets": [
+          {
+            "id": 20,
+            "tooth": 0
+          },
+          {
+            "id": 21,
+            "tooth": 12
+          },
+          {
+            "id": 22,
+            "tooth": 24
+          },
+          {
+            "id": 23,
+            "tooth": 36
+          },
+          {
+            "id": 24,
+            "tooth": 48
+          },
+          {
+            "id": 25,
+            "tooth": 60
+          },
+          {
+            "id": 26,
+            "tooth": 72
+          },
+          {
+            "id": 27,
+            "tooth": 84
+          }
+        ],
+        "meets": [],
+        "override_depth": false
+      },
+      {
+        "id": 28,
+        "name": "Crown 4",
+        "instructions": "",
+        "spec": {
+          "side": "Crown",
+          "angle": 0.0,
+          "depth_mm": 2.0,
+          "index": 0,
+          "gear": 96,
+          "symmetry": 8
+        },
+        "facets": [
+          {
+            "id": 29,
+            "tooth": 0
+          }
+        ],
+        "meets": [],
+        "override_depth": false
+      }
+    ],
+    "instruction_order": [
+      1,
+      10,
+      19,
+      28
+    ]
+  }
+}

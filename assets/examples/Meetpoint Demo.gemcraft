@@ -1,0 +1,232 @@
+{
+  "format": "GemCraft",
+  "version": 3,
+  "units": "mm",
+  "design": {
+    "title": "Meetpoint demonstration",
+    "metadata": {
+      "author": "GemCraft synthetic test fixture",
+      "date": "",
+      "shape": "",
+      "comments": "A girdle driver with persistent pavilion and crown edge meets. Use a saved copy to test transforms and ordering.",
+      "headers": [
+        "",
+        "",
+        ""
+      ],
+      "footers": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "ri_range": null,
+      "size_range_mm": null
+    },
+    "rough_mm": [
+      10.0,
+      10.0,
+      10.0
+    ],
+    "rough_frame": [
+      {
+        "x": 1.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      {
+        "x": 0.0,
+        "y": 1.0,
+        "z": 0.0
+      },
+      {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.0
+      }
+    ],
+    "reverse_instructions": false,
+    "gear": 96,
+    "next_id": 16,
+    "tiers": [
+      {
+        "id": 1,
+        "name": "G1 · girdle driver",
+        "instructions": "",
+        "spec": {
+          "side": "Pavilion",
+          "angle": 90.0,
+          "depth_mm": 4.0,
+          "index": 0,
+          "gear": 96,
+          "symmetry": 4
+        },
+        "facets": [
+          {
+            "id": 2,
+            "tooth": 0
+          },
+          {
+            "id": 3,
+            "tooth": 24
+          },
+          {
+            "id": 4,
+            "tooth": 48
+          },
+          {
+            "id": 5,
+            "tooth": 72
+          }
+        ],
+        "meets": [],
+        "override_depth": false
+      },
+      {
+        "id": 6,
+        "name": "P1 · 35% of G1 edge",
+        "instructions": "Cut the first listed index until its meet reaches 35% from A on the selected G1 edge.",
+        "spec": {
+          "side": "Pavilion",
+          "angle": 43.0,
+          "depth_mm": 3.8250239926787506,
+          "index": 0,
+          "gear": 96,
+          "symmetry": 4
+        },
+        "facets": [
+          {
+            "id": 7,
+            "tooth": 0
+          },
+          {
+            "id": 8,
+            "tooth": 24
+          },
+          {
+            "id": 9,
+            "tooth": 48
+          },
+          {
+            "id": 10,
+            "tooth": 72
+          }
+        ],
+        "meets": [
+          {
+            "stage": 1,
+            "target": {
+              "Edge": {
+                "a": {
+                  "faces": [
+                    {
+                      "Rough": 5
+                    },
+                    {
+                      "Facet": 2
+                    },
+                    {
+                      "Facet": 3
+                    }
+                  ]
+                },
+                "b": {
+                  "faces": [
+                    {
+                      "Rough": 4
+                    },
+                    {
+                      "Facet": 2
+                    },
+                    {
+                      "Facet": 3
+                    }
+                  ]
+                },
+                "position": {
+                  "Fraction": 0.35
+                }
+              }
+            }
+          }
+        ],
+        "override_depth": false
+      },
+      {
+        "id": 11,
+        "name": "C1 · 75% of P1 edge",
+        "instructions": "Cut the first listed index until its meet reaches 75% from A on the selected P1 edge.",
+        "spec": {
+          "side": "Crown",
+          "angle": 32.0,
+          "depth_mm": 4.981839381460757,
+          "index": 0,
+          "gear": 96,
+          "symmetry": 4
+        },
+        "facets": [
+          {
+            "id": 12,
+            "tooth": 0
+          },
+          {
+            "id": 13,
+            "tooth": 24
+          },
+          {
+            "id": 14,
+            "tooth": 48
+          },
+          {
+            "id": 15,
+            "tooth": 72
+          }
+        ],
+        "meets": [
+          {
+            "stage": 6,
+            "target": {
+              "Edge": {
+                "a": {
+                  "faces": [
+                    {
+                      "Facet": 2
+                    },
+                    {
+                      "Facet": 3
+                    },
+                    {
+                      "Facet": 7
+                    }
+                  ]
+                },
+                "b": {
+                  "faces": [
+                    {
+                      "Rough": 4
+                    },
+                    {
+                      "Facet": 2
+                    },
+                    {
+                      "Facet": 3
+                    }
+                  ]
+                },
+                "position": {
+                  "Fraction": 0.75
+                }
+              }
+            }
+          }
+        ],
+        "override_depth": false
+      }
+    ],
+    "instruction_order": [
+      1,
+      6,
+      11
+    ]
+  }
+}

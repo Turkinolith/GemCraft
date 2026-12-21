@@ -1,0 +1,174 @@
+{
+  "format": "GemCraft",
+  "version": 3,
+  "units": "mm",
+  "design": {
+    "title": "Girdle phase mismatch example",
+    "metadata": {
+      "author": "GemCraft synthetic test fixture",
+      "date": "",
+      "shape": "",
+      "comments": "Intentional fourfold phase mismatch for the on-demand eightfold girdle check. This is synthetic geometry, not an imported user design.",
+      "headers": [
+        "",
+        "",
+        ""
+      ],
+      "footers": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "ri_range": null,
+      "size_range_mm": null
+    },
+    "rough_mm": [
+      10.0,
+      10.0,
+      10.0
+    ],
+    "rough_frame": [
+      {
+        "x": 1.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      {
+        "x": 0.0,
+        "y": 1.0,
+        "z": 0.0
+      },
+      {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.0
+      }
+    ],
+    "reverse_instructions": false,
+    "gear": 96,
+    "next_id": 20,
+    "tiers": [
+      {
+        "id": 1,
+        "name": "P1 · first fourfold",
+        "instructions": "",
+        "spec": {
+          "side": "Pavilion",
+          "angle": 45.0,
+          "depth_mm": 3.5325,
+          "index": 0,
+          "gear": 96,
+          "symmetry": 4
+        },
+        "facets": [
+          {
+            "id": 2,
+            "tooth": 0
+          },
+          {
+            "id": 3,
+            "tooth": 24
+          },
+          {
+            "id": 4,
+            "tooth": 48
+          },
+          {
+            "id": 5,
+            "tooth": 72
+          }
+        ],
+        "meets": [],
+        "override_depth": false
+      },
+      {
+        "id": 6,
+        "name": "P2 · one-tooth phase mismatch",
+        "instructions": "",
+        "spec": {
+          "side": "Pavilion",
+          "angle": 45.0,
+          "depth_mm": 3.5325,
+          "index": 85,
+          "gear": 96,
+          "symmetry": 4
+        },
+        "facets": [
+          {
+            "id": 7,
+            "tooth": 85
+          },
+          {
+            "id": 8,
+            "tooth": 13
+          },
+          {
+            "id": 9,
+            "tooth": 37
+          },
+          {
+            "id": 10,
+            "tooth": 61
+          }
+        ],
+        "meets": [],
+        "override_depth": false
+      },
+      {
+        "id": 11,
+        "name": "G1 · eightfold girdle",
+        "instructions": "",
+        "spec": {
+          "side": "Pavilion",
+          "angle": 90.0,
+          "depth_mm": 4.5173000000000005,
+          "index": 0,
+          "gear": 96,
+          "symmetry": 8
+        },
+        "facets": [
+          {
+            "id": 12,
+            "tooth": 0
+          },
+          {
+            "id": 13,
+            "tooth": 12
+          },
+          {
+            "id": 14,
+            "tooth": 24
+          },
+          {
+            "id": 15,
+            "tooth": 36
+          },
+          {
+            "id": 16,
+            "tooth": 48
+          },
+          {
+            "id": 17,
+            "tooth": 60
+          },
+          {
+            "id": 18,
+            "tooth": 72
+          },
+          {
+            "id": 19,
+            "tooth": 84
+          }
+        ],
+        "meets": [],
+        "override_depth": false
+      }
+    ],
+    "instruction_order": [
+      1,
+      6,
+      11
+    ]
+  }
+}

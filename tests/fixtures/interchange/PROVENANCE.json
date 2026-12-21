@@ -1,0 +1,26 @@
+[
+  {
+    "file": "SRB.asc",
+    "url": "https://raw.githubusercontent.com/mbparker/gemcad-file-reader/main/Samples/SRB.asc",
+    "bytes": 515,
+    "sha256": "51dfe1e3040d1322506e01078660abc76b6ccbb7178f757e07f5f075b0f16f99"
+  },
+  {
+    "file": "SRB.gem",
+    "url": "https://raw.githubusercontent.com/mbparker/gemcad-file-reader/main/Samples/SRB.gem",
+    "bytes": 9761,
+    "sha256": "76ab8cb76ff6fe28cb772d28c706f6168d68710038852e1d5c7e2d40fe73ec8c"
+  },
+  {
+    "file": "CubeIllusionTri.asc",
+    "url": "https://raw.githubusercontent.com/mbparker/gemcad-file-reader/main/Samples/CubeIllusionTri.asc",
+    "bytes": 688,
+    "sha256": "2605f9c4a2127f330c7a9f61256323ce481b6b6aaab6f00aab9ca3bf79a02b39"
+  },
+  {
+    "file": "CubeIllusionTri.gem",
+    "url": "https://raw.githubusercontent.com/mbparker/gemcad-file-reader/main/Samples/CubeIllusionTri.gem",
+    "bytes": 9203,
+    "sha256": "b3e639fe98ebfd11eb1a6928c394cd0c53cd692bdedbc6f1517cc5fa8cfece13"
+  }
+]
