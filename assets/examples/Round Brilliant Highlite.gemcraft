@@ -1,0 +1,747 @@
+{
+  "format": "GemCraft",
+  "version": 4,
+  "units": "mm",
+  "design": {
+    "title": "Round Brilliant Highlite",
+    "metadata": {
+      "author": "Evan A. Williams",
+      "date": "1994",
+      "shape": "Round",
+      "comments": "PC 1.554 Round Brilliant HIGHLITE by Evan A. Williams, Australian Facet Designs (1994) 1-19, from facetdiagrams.org under CC BY-SA. Angles are for RI 1.74; this example shows it in quartz. Shared under CC BY-SA.",
+      "headers": [
+        "Williams, Evan: Australian Facet Designs (1994) V1p19",
+        "",
+        ""
+      ],
+      "footers": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "ri_range": [
+        1.74,
+        1.74
+      ],
+      "size_range_mm": null,
+      "material": {
+        "name": "Quartz",
+        "ior": 1.549,
+        "dispersion_bg": 0.013,
+        "color": [
+          255,
+          255,
+          255
+        ],
+        "specific_gravity": 2.65,
+        "custom_sg": false
+      }
+    },
+    "rough_mm": [
+      10.0,
+      10.0,
+      10.0
+    ],
+    "rough_frame": [
+      {
+        "x": 1.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      {
+        "x": 0.0,
+        "y": 1.0,
+        "z": 0.0
+      },
+      {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.0
+      }
+    ],
+    "reverse_instructions": false,
+    "gear": 96,
+    "next_id": 116,
+    "tiers": [
+      {
+        "id": 1,
+        "name": "P1",
+        "instructions": "",
+        "spec": {
+          "side": "Pavilion",
+          "angle": 48.0,
+          "depth_mm": 2.640954234936741,
+          "index": 3,
+          "gear": 96,
+          "symmetry": 16
+        },
+        "facets": [
+          {
+            "id": 2,
+            "tooth": 3
+          },
+          {
+            "id": 3,
+            "tooth": 9
+          },
+          {
+            "id": 4,
+            "tooth": 15
+          },
+          {
+            "id": 5,
+            "tooth": 21
+          },
+          {
+            "id": 6,
+            "tooth": 27
+          },
+          {
+            "id": 7,
+            "tooth": 33
+          },
+          {
+            "id": 8,
+            "tooth": 39
+          },
+          {
+            "id": 9,
+            "tooth": 45
+          },
+          {
+            "id": 10,
+            "tooth": 51
+          },
+          {
+            "id": 11,
+            "tooth": 57
+          },
+          {
+            "id": 12,
+            "tooth": 63
+          },
+          {
+            "id": 13,
+            "tooth": 69
+          },
+          {
+            "id": 14,
+            "tooth": 75
+          },
+          {
+            "id": 15,
+            "tooth": 81
+          },
+          {
+            "id": 16,
+            "tooth": 87
+          },
+          {
+            "id": 17,
+            "tooth": 93
+          }
+        ],
+        "meets": [],
+        "override_depth": false
+      },
+      {
+        "id": 18,
+        "name": "G1",
+        "instructions": "",
+        "spec": {
+          "side": "Pavilion",
+          "angle": 90.0,
+          "depth_mm": 4.5,
+          "index": 3,
+          "gear": 96,
+          "symmetry": 16
+        },
+        "facets": [
+          {
+            "id": 19,
+            "tooth": 3
+          },
+          {
+            "id": 20,
+            "tooth": 9
+          },
+          {
+            "id": 21,
+            "tooth": 15
+          },
+          {
+            "id": 22,
+            "tooth": 21
+          },
+          {
+            "id": 23,
+            "tooth": 27
+          },
+          {
+            "id": 24,
+            "tooth": 33
+          },
+          {
+            "id": 25,
+            "tooth": 39
+          },
+          {
+            "id": 26,
+            "tooth": 45
+          },
+          {
+            "id": 27,
+            "tooth": 51
+          },
+          {
+            "id": 28,
+            "tooth": 57
+          },
+          {
+            "id": 29,
+            "tooth": 63
+          },
+          {
+            "id": 30,
+            "tooth": 69
+          },
+          {
+            "id": 31,
+            "tooth": 75
+          },
+          {
+            "id": 32,
+            "tooth": 81
+          },
+          {
+            "id": 33,
+            "tooth": 87
+          },
+          {
+            "id": 34,
+            "tooth": 93
+          }
+        ],
+        "meets": [],
+        "override_depth": false
+      },
+      {
+        "id": 35,
+        "name": "P2",
+        "instructions": "",
+        "spec": {
+          "side": "Pavilion",
+          "angle": 45.0,
+          "depth_mm": 2.5012120960352258,
+          "index": 0,
+          "gear": 96,
+          "symmetry": 8
+        },
+        "facets": [
+          {
+            "id": 36,
+            "tooth": 0
+          },
+          {
+            "id": 37,
+            "tooth": 12
+          },
+          {
+            "id": 38,
+            "tooth": 24
+          },
+          {
+            "id": 39,
+            "tooth": 36
+          },
+          {
+            "id": 40,
+            "tooth": 48
+          },
+          {
+            "id": 41,
+            "tooth": 60
+          },
+          {
+            "id": 42,
+            "tooth": 72
+          },
+          {
+            "id": 43,
+            "tooth": 84
+          }
+        ],
+        "meets": [
+          {
+            "stage": 18,
+            "target": {
+              "Vertex": {
+                "faces": [
+                  {
+                    "Facet": 2
+                  },
+                  {
+                    "Facet": 17
+                  },
+                  {
+                    "Facet": 19
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "override_depth": false
+      },
+      {
+        "id": 44,
+        "name": "P3",
+        "instructions": "",
+        "spec": {
+          "side": "Pavilion",
+          "angle": 40.0,
+          "depth_mm": 2.427677908159325,
+          "index": 0,
+          "gear": 96,
+          "symmetry": 8
+        },
+        "facets": [
+          {
+            "id": 45,
+            "tooth": 0
+          },
+          {
+            "id": 46,
+            "tooth": 12
+          },
+          {
+            "id": 47,
+            "tooth": 24
+          },
+          {
+            "id": 48,
+            "tooth": 36
+          },
+          {
+            "id": 49,
+            "tooth": 48
+          },
+          {
+            "id": 50,
+            "tooth": 60
+          },
+          {
+            "id": 51,
+            "tooth": 72
+          },
+          {
+            "id": 52,
+            "tooth": 84
+          }
+        ],
+        "meets": [],
+        "override_depth": false
+      },
+      {
+        "id": 53,
+        "name": "P4",
+        "instructions": "",
+        "spec": {
+          "side": "Pavilion",
+          "angle": 43.0,
+          "depth_mm": 2.493411082362883,
+          "index": 6,
+          "gear": 96,
+          "symmetry": 8
+        },
+        "facets": [
+          {
+            "id": 54,
+            "tooth": 6
+          },
+          {
+            "id": 55,
+            "tooth": 18
+          },
+          {
+            "id": 56,
+            "tooth": 30
+          },
+          {
+            "id": 57,
+            "tooth": 42
+          },
+          {
+            "id": 58,
+            "tooth": 54
+          },
+          {
+            "id": 59,
+            "tooth": 66
+          },
+          {
+            "id": 60,
+            "tooth": 78
+          },
+          {
+            "id": 61,
+            "tooth": 90
+          }
+        ],
+        "meets": [],
+        "override_depth": false
+      },
+      {
+        "id": 62,
+        "name": "C1",
+        "instructions": "",
+        "spec": {
+          "side": "Crown",
+          "angle": 47.0,
+          "depth_mm": 4.119597636824152,
+          "index": 3,
+          "gear": 96,
+          "symmetry": 16
+        },
+        "facets": [
+          {
+            "id": 63,
+            "tooth": 3
+          },
+          {
+            "id": 64,
+            "tooth": 9
+          },
+          {
+            "id": 65,
+            "tooth": 15
+          },
+          {
+            "id": 66,
+            "tooth": 21
+          },
+          {
+            "id": 67,
+            "tooth": 27
+          },
+          {
+            "id": 68,
+            "tooth": 33
+          },
+          {
+            "id": 69,
+            "tooth": 39
+          },
+          {
+            "id": 70,
+            "tooth": 45
+          },
+          {
+            "id": 71,
+            "tooth": 51
+          },
+          {
+            "id": 72,
+            "tooth": 57
+          },
+          {
+            "id": 73,
+            "tooth": 63
+          },
+          {
+            "id": 74,
+            "tooth": 69
+          },
+          {
+            "id": 75,
+            "tooth": 75
+          },
+          {
+            "id": 76,
+            "tooth": 81
+          },
+          {
+            "id": 77,
+            "tooth": 87
+          },
+          {
+            "id": 78,
+            "tooth": 93
+          }
+        ],
+        "meets": [],
+        "override_depth": false
+      },
+      {
+        "id": 79,
+        "name": "C2",
+        "instructions": "",
+        "spec": {
+          "side": "Crown",
+          "angle": 40.0,
+          "depth_mm": 3.8798194678259987,
+          "index": 0,
+          "gear": 96,
+          "symmetry": 8
+        },
+        "facets": [
+          {
+            "id": 80,
+            "tooth": 0
+          },
+          {
+            "id": 81,
+            "tooth": 12
+          },
+          {
+            "id": 82,
+            "tooth": 24
+          },
+          {
+            "id": 83,
+            "tooth": 36
+          },
+          {
+            "id": 84,
+            "tooth": 48
+          },
+          {
+            "id": 85,
+            "tooth": 60
+          },
+          {
+            "id": 86,
+            "tooth": 72
+          },
+          {
+            "id": 87,
+            "tooth": 84
+          }
+        ],
+        "meets": [
+          {
+            "stage": 62,
+            "target": {
+              "Vertex": {
+                "faces": [
+                  {
+                    "Facet": 19
+                  },
+                  {
+                    "Facet": 34
+                  },
+                  {
+                    "Facet": 63
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "override_depth": false
+      },
+      {
+        "id": 88,
+        "name": "C3",
+        "instructions": "",
+        "spec": {
+          "side": "Crown",
+          "angle": 34.0,
+          "depth_mm": 3.8663192743064667,
+          "index": 3,
+          "gear": 96,
+          "symmetry": 16
+        },
+        "facets": [
+          {
+            "id": 89,
+            "tooth": 3
+          },
+          {
+            "id": 90,
+            "tooth": 9
+          },
+          {
+            "id": 91,
+            "tooth": 15
+          },
+          {
+            "id": 92,
+            "tooth": 21
+          },
+          {
+            "id": 93,
+            "tooth": 27
+          },
+          {
+            "id": 94,
+            "tooth": 33
+          },
+          {
+            "id": 95,
+            "tooth": 39
+          },
+          {
+            "id": 96,
+            "tooth": 45
+          },
+          {
+            "id": 97,
+            "tooth": 51
+          },
+          {
+            "id": 98,
+            "tooth": 57
+          },
+          {
+            "id": 99,
+            "tooth": 63
+          },
+          {
+            "id": 100,
+            "tooth": 69
+          },
+          {
+            "id": 101,
+            "tooth": 75
+          },
+          {
+            "id": 102,
+            "tooth": 81
+          },
+          {
+            "id": 103,
+            "tooth": 87
+          },
+          {
+            "id": 104,
+            "tooth": 93
+          }
+        ],
+        "meets": [],
+        "override_depth": false
+      },
+      {
+        "id": 105,
+        "name": "T",
+        "instructions": "",
+        "spec": {
+          "side": "Crown",
+          "angle": 0.0,
+          "depth_mm": 3.1690681088873944,
+          "index": 0,
+          "gear": 96,
+          "symmetry": 1
+        },
+        "facets": [
+          {
+            "id": 106,
+            "tooth": 0
+          }
+        ],
+        "meets": [
+          {
+            "stage": 88,
+            "target": {
+              "Vertex": {
+                "faces": [
+                  {
+                    "Facet": 80
+                  },
+                  {
+                    "Facet": 89
+                  },
+                  {
+                    "Facet": 104
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "override_depth": false
+      },
+      {
+        "id": 107,
+        "name": "C4",
+        "instructions": "",
+        "spec": {
+          "side": "Crown",
+          "angle": 37.78,
+          "depth_mm": 3.888776621719996,
+          "index": 6,
+          "gear": 96,
+          "symmetry": 8
+        },
+        "facets": [
+          {
+            "id": 108,
+            "tooth": 6
+          },
+          {
+            "id": 109,
+            "tooth": 18
+          },
+          {
+            "id": 110,
+            "tooth": 30
+          },
+          {
+            "id": 111,
+            "tooth": 42
+          },
+          {
+            "id": 112,
+            "tooth": 54
+          },
+          {
+            "id": 113,
+            "tooth": 66
+          },
+          {
+            "id": 114,
+            "tooth": 78
+          },
+          {
+            "id": 115,
+            "tooth": 90
+          }
+        ],
+        "meets": [
+          {
+            "stage": 105,
+            "target": {
+              "Vertex": {
+                "faces": [
+                  {
+                    "Facet": 89
+                  },
+                  {
+                    "Facet": 90
+                  },
+                  {
+                    "Facet": 106
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "override_depth": false
+      }
+    ],
+    "instruction_order": [
+      1,
+      18,
+      35,
+      44,
+      53,
+      62,
+      79,
+      88,
+      105,
+      107
+    ]
+  }
+}

@@ -27,6 +27,7 @@
 
 !/docs/
 /docs/*
+!/docs/images/
 !/docs/ARCHITECTURE.md
 !/docs/AUTO_OPTIMIZER.md
 !/docs/BENCH_COMPANION.md

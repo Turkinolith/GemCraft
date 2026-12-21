@@ -2,6 +2,12 @@
 
 Offline gemstone faceting workspace for Windows, macOS and Linux. **GemCraft 1.0.1** includes the design library, live meetpoint reference geometry, a Cutting Assistant you can follow on a phone or tablet at the machine, and a hardened local Model Context Protocol (MCP) connection. See the [library and MCP setup guide](docs/DESIGN_LIBRARY_AND_MCP.md) and [release security review](docs/RELEASE_SECURITY.md).
 
+![GemCraft main window with the Round Brilliant Highlite example open and a pending crown recut](docs/images/main-window.png)
+
+![The gem render of Round Brilliant Highlite in quartz under the Studio light](docs/images/render-studio.png)
+
+The pictures show **Round Brilliant Highlite** by Evan A. Williams (Australian Facet Designs, 1994), from [facetdiagrams.org](https://facetdiagrams.org/diagram/01-554-round-brilliant-highlite/) under CC BY-SA, cut in quartz. Its angles are for RI 1.74, so in quartz its 40° culet mains leak light at the centre of the stone. Open it from **Examples/Round Brilliant Highlite.gemcraft**.
+
 Open **Meetpoints…** to select a corner or a position along an edge. **Face cut plane** looks along the active facet's normal. **Cut profile** lets you see cut depth and slope. Hover a target to preview depth before picking it. An off-center warning gives the angle from the first tooth, so you can review intentional offset meets as well.
 
 Select a tier and choose **Tier actions > Frost tier** to frost every facet in it. Use **Frost Facets** in the shaded viewport, then click as many visible cut facets as you like: each click switches a facet between polished and frosted, and the shaded view and gem render preview the result. **Apply finish** changes them all as one undo step; **Cancel** or Esc leaves them as they were. Choose **Polish tier** when the whole tier is frosted to restore its polished finish. Native saves and undo retain the finish. The optical preview, image and animation use the same fixed rough-surface approximation, which scatters light like ground glass. Cutting Assistant and PDF instructions identify frosted placements.
@@ -34,6 +40,10 @@ No account or network connection is required, only a graphics driver. See [insta
 The portable ZIP and tarball ship a `portable-data` folder beside the program; while it exists, it holds recovery, preferences, recent-file paths and optional clean-session data, and outputs default to the program folder. Installed copies keep this data in your user profile instead (`%APPDATA%\GemCraft`, `~/Library/Application Support/GemCraft` or `~/.local/share/gemcraft`) and default outputs to `Documents/GemCraft`. If the data folder cannot be written, the app indicates session-only mode; File > Save can still write to a folder you choose. `GEMCRAFT_DATA_DIR` explicitly selects another data folder. One window owns recovery for each portable folder; additional windows show a warning and can still use native Save. Separate extracted folders provide independent recovery sessions.
 
 ## Gem render
+
+![The gem render dock below CUT, with the Bench, Fire and Studio lighting presets](docs/images/gem-render.png)
+
+![The Render settings window](docs/images/render-settings.png)
 
 The gem render stays visible **below CUT on the right**. It mirrors valid pending cuts and tier edits and identifies them in the caption. Moving the plane clear or resetting the preview returns to the committed stone. Orbit or zoom inside the render pane independently of the cutting camera. **Expand** fills the main viewport with the render, and **Return to dock** restores the cutting view. The dock keeps a thumbnail while expanded. Focus view keeps the right render pane.
 
@@ -77,6 +87,8 @@ M3.2 removes the independent white hemisphere fill that could look like a persis
 
 ## Export
 
+![The Export committed stone window](docs/images/export.png)
+
 Use **File > Export…**, choose GEM, ASC, OBJ, STL or DXF, and review what the format retains or loses. Enter a destination filename or choose **Browse…**, then **Export file**. A missing extension is appended; a different extension is rejected. Existing files require **Replace existing file**; their previous contents become `.bak`. Export leaves the native design, saved status, pending cut and undo history unchanged.
 
 Relative filenames resolve beside GemCraft.exe; the resolved destination is shown before export. If that folder is unwritable, choose a writable absolute destination with Browse. No output is silently redirected into a profile folder.
@@ -87,6 +99,8 @@ ASC refuses off-tooth directions and negative signed horizontal-plane depths rat
 
 ## PDF cutting sheets
 
+![The Print cutting sheet to PDF window](docs/images/print.png)
+
 Use **File > Print PDF…**, select **Modern** or **Classic**, enter a filename or Browse, then choose **Create PDF**. **Open created PDF** explicitly opens the result in your Windows PDF viewer for review or printing. The default layout is saved in Preferences. Pages are US Letter with four vector diagrams, ratios, metadata, integer indices (or explicit imported azimuths), cutting notes, comments and continuation pages. Diagrams are not actual-size templates. Existing files require replacement approval and retain a .pdf.bak backup.
 
 Modern prints an authored RI suitability range when provided; Classic prints the active render RI. Unavailable measurements and unsupported text characters are reported. Native design, pending cut and undo history remain unchanged. [Layout, text support and validation](docs/M4_PDF_PRINTING.md).
@@ -95,7 +109,9 @@ Enable **Abbreviate facet annotations** in the print panel for **Crown 4 → C4*
 
 ## Cutting Assistant
 
-Open **Examples/Optimizer Demo.gemcraft**, then **Tools > Cutting Assistant…**. Begin shows the original rough. **Next Facet** advances one saved placement; **Next Tier** completes the current incomplete tier or advances to the next complete tier. The active facet appears amber when visible. Click an instruction row to complete that tier, or use **End** to show the finished stone. Drag/scroll inside the proof view to orbit/zoom; double-click resets that view.
+![The Cutting Assistant at facet 73, a C2 crown main cut to a meetpoint](docs/images/cutting-assistant.png)
+
+Open **Examples/Round Brilliant Highlite.gemcraft**, then **Tools > Cutting Assistant…**. Begin shows the original rough. **Next Facet** advances one saved placement; **Next Tier** completes the current incomplete tier or advances to the next complete tier. The active facet appears amber when visible. Click an instruction row to complete that tier, or use **End** to show the finished stone. Drag/scroll inside the proof view to orbit/zoom; double-click resets that view.
 
 Each step has a callout such as **Facet 18 (G2, index 87)** and **cut to meetpoint of 4 (P4, index 81) and 17**. Facets are numbered in cutting order. Each tier has a short code (P1, G2, C3) taken from its name, or from its side and order. The proof view labels each visible facet with its number; **Facet numbers on the stone** turns the labels off. The step buttons are in pairs, back on the left and forward on the right: facet, tier, then Begin/End. Each instruction row lists its facet numbers.
 
@@ -105,13 +121,17 @@ Playback leaves the design and pending cut unchanged. **Drag** handles reorder t
 
 ## Size / Yield Calculator
 
+![The Size / Yield Calculator](docs/images/size-yield.png)
+
 Open **Tools > Size / Yield Calculator…**. Edit length, width, total height, available crown/pavilion/girdle heights, or carat weight to calculate a uniformly resized version of the current shape. Choose a **Material SG** preset or type a custom specific gravity; changing SG changes weight while keeping dimensions fixed. SG is independent of the optical material/RI. **Use design size** restores actual dimensions and retains SG.
 
 The calculator leaves the design, pending cut and undo history unchanged. To resize actual geometry, use **File > Scale / transform…** separately. Width/length are X/Y spans in design coordinates. Girdle defaults to **%W**, a fixed proportion; choose **mm** to use its thickness as a size driver. Component heights need level girdle rims. Overall dimensions/volume/mass still work on nonlevel girdles; missing measurements are labeled unavailable. U/W remains unavailable because its source definition is unresolved. Session estimates are retained on reopen; changing the document resets them to its actual size. [Definitions and limits](docs/M3_SIZE_YIELD.md).
 
 ## Manual Optimizer
 
-Open **Examples/Optimizer Demo.gemcraft**, then **Tools > Manual Optimizer…**. The default 5×5 grid compares pavilion/crown tangent ratios from 80–120%. Pavilion increases to the right; crown increases upward. Choose a completed square to inspect its rotatable **Preview** and **Graph**. The graph inherits the standalone Tilt Performance range, metrics and table-only preference when opened.
+![The Manual Optimizer grid with the unchanged 100% / 100% square previewed](docs/images/manual-optimizer.png)
+
+Open **Examples/Round Brilliant Highlite.gemcraft**, then **Tools > Manual Optimizer…**. The default 5×5 grid compares pavilion/crown tangent ratios from 80–120%. Pavilion increases to the right; crown increases upward. Choose a completed square to inspect its rotatable **Preview** and **Graph**. The graph inherits the standalone Tilt Performance range, metrics and table-only preference when opened.
 
 Use the horizontal **Pavilion range** bar below the grid and vertical **Crown range** bar at its right. Drag either handle to change an endpoint, or drag the filled band to move the whole range. Limits are 50–200%, with a minimum 1% span and 0.1% steps. Choose a gem preset beside **Local RI**, or edit RI directly to use **Custom RI**; the shared 23-entry catalog is also available in Render settings. Change ranges, divisions (3–12), local RI or lighting, then choose **Generate grid**. Drag across two or more cells to narrow ranges. **Apply candidate** commits geometry in one undo step and resets the pending cut; **Cancel** leaves the design unchanged. Local RI/lighting never replace main render settings or Material SG.
 
@@ -119,11 +139,15 @@ This first pass requires a finished design with a continuous vertical girdle and
 
 ## Tilt Performance
 
+![Tilt Performance curves after Run analysis](docs/images/tilt.png)
+
 Open **Tools > Tilt Performance…** and choose **Run analysis**. The GPU computes ISO, cosine, windowing and observer-shadow curves over X/Y tilts. Toggle curves and **Table Values**, scrub the cached preview, or click a graph point. The diagnostic image can show ISO, Cosine, Window, Head shadow or Angle rings. Cancel stops the sweep; relevant input changes discard stale results.
 
 This tool uses explicitly labeled unit-white, nonabsorbing diagnostics and the current RI/interface limit. It preserves the studio light, stone color and design. Curves are normalized return/loss fractions, not a quality grade. Analysis state is session-only; graph/animation exports follow in M4. [Model and limits](docs/M3_TILT_PERFORMANCE.md).
 
 ## Light Path Viewer
+
+![The Light Path Viewer with one diagnostic ray](docs/images/light-path.png)
 
 Open **Tools > Light Path Viewer…**. Choose **Fire Ray**, then click the stone, or **Ctrl-click** directly. Drag to orbit, scroll to zoom, and use Top/Front/Side or double-click for Top. Select a ray and interaction to inspect its facet, incidence, Fresnel reflection/transmission and TIR. **Show transmission angle** draws the critical-angle cone at the selected internal interaction. The viewer follows the RI and path limit in Render settings. **Clear Rays** or **Ctrl-D** clears the list.
 
@@ -131,15 +155,21 @@ Blue rays come from the observer; amber continues internally; teal escapes. Reve
 
 ## Cutting-plane preview
 
+![The lap disk at a pending crown recut, with the affected facets in amber](docs/images/cutting-plane.png)
+
 The translucent steel disk with an amber rim represents the flat lap relative to the stone; its grit rings and radial marks turn slowly so it reads as a lap. As on a faceting machine, the stone meets the lap part-way out from the centre, on the side away from the dop, so the arbor is never under the stone. It follows the **active tooth, angle and actual depth**, including the gap before first contact. Lower depth moves it through the rough; amber facets show the resulting cut group. Only one lap plane is shown, because symmetry partners are separate placements against the same physical lap. The stone stays fixed in the design coordinate system as the relative lap orientation changes. Orbit to inspect either side; the **Cutting plane** toggle hides it. The disk is a display aid, not a limit on the cutting surface or a simulation of the machine hardware.
 
 ## Interface themes and term help
+
+![The Interface theme window](docs/images/themes.png)
 
 **File › Interface theme…** shows a live preview of each theme: Graphite (the default), Midnight Slate (the original look), Ember, Studio Light, Aero and High Contrast. Click one to apply it at once; the choice is saved in your preferences. Aero has glossy bars, glass panels, gel buttons and an animated underwater backdrop. Every theme keeps amber for the pending cut and warnings, teal for the selection and violet for the term glow.
 
 Hover a gemology term (crown, pavilion, girdle, table, culet, a tier, meetpoints and others) for a short explanation. When the term names a part of the stone, that part pulses violet in the 3D view. Optimize for… and Import / gear review number their steps and mark each one Done, Now or Waiting. Clicking a tier in the cut sequence opens its details in a small window beside the list.
 
 ## First cuts
+
+![The mast controls: side, cut angle, depth and CUT](docs/images/first-cuts.png)
 
 1. Keep **Gear 96**, **Index 96**, **Symmetry 4** and **Pavilion**.
 2. Enter **45.00°** and **Depth 5.0000 mm**. Inspect the amber preview and press **CUT**.
@@ -151,6 +181,8 @@ The initial rough is **10 × 10 × 10 mm**. Depth is perpendicular plane distanc
 
 ## Parametric example
 
+![The cut sequence with a tier selected and its details window](docs/images/tier.png)
+
 Use **File > Open** to open **Examples/Meetpoint Demo.gemcraft**. It contains a girdle driver, a pavilion linked to a girdle edge at 35%, and a crown linked to a subsequent edge at 75%.
 
 1. Select **G1 · girdle driver**, choose **Edit tier**, change depth from **4.0000** to **3.5000 mm**, then apply. Both dependent depths should update while their 43° and 32° angles remain unchanged.
@@ -159,6 +191,8 @@ Use **File > Open** to open **Examples/Meetpoint Demo.gemcraft**. It contains a 
 4. Select a tier and choose **Make facet independent** for asymmetric editing. Facet identity and supported relationships are retained. Missing or ambiguous rotated targets produce an error instead of silently dropping links.
 
 ## Meetpoints and invalid edits
+
+![Picking a meetpoint vertex: every target is circled](docs/images/meetpoints.png)
 
 For a new cut, open **Meetpoints** and choose **Pick vertex** or **Pick edge**. **Latest committed geometry** follows the stone as you make cuts with the panel open. To pick from a specific earlier stage, choose it under **Reference geometry**. When editing a tier, **Before this tier** follows its latest valid predecessor. Click a highlighted corner or edge in the viewport, and orbit or zoom to reach other features. Up to two meets are supported. Edge positions default to a percentage from the labeled **A** endpoint, and you can switch to millimeters from A.
 
@@ -170,6 +204,8 @@ Targets refer to authored planes at their recorded construction stage, rather th
 
 ## On-demand girdle symmetry check
 
+![The Girdle symmetry check window after Run check](docs/images/symmetry.png)
+
 Choose **Check girdle symmetry…** in the left panel, select the requested rotational order, then **Run check**. The tool compares the selected pavilion/crown-to-girdle seam after one symmetry step about the design Z axis. Red circles mark sampled mismatches. This is a check against your requested symmetry, not a judgment that asymmetry or chirality is wrong. Nothing runs automatically during cutting.
 
 The first version keeps angles and gears fixed. It tries integer phase shifts of one regular tier at a time, plus unlinked depth matching to peers of the same angle and facet count. Stored meet relationships remain intact. Results show the exact before/after teeth, depths, sampled residual and design-volume change. **Preview proposal** displays a clearly labeled uncommitted result; **Apply this repair** is explicit and undoable in one step. A pending cut can be included in the check and remains uncommitted when a repair is applied. Changing the design or pending inputs invalidates stale proposals. Close the dialog to leave the design unchanged; an applied edit can be undone normally.
@@ -179,6 +215,8 @@ Try **Examples/Girdle Phase Mismatch.gemcraft**: two fourfold 45° tiers use 96/
 The metric is sampled 3D point-to-seam distance after ±one rotation step, using seam vertices and quarter/midpoints. It is not a proof of exact symmetry between samples or a measurement of facet area, girdle thickness or physical-machine accuracy. Default tolerance is 0.001 mm. This bounded first search supports orders 2–32, up to 512 visible faces/vertices and 256 trials. A proposal can improve a mismatch without fully resolving it; the residual and tolerance status are explicit. No suggestion means no improving edit was found in this search, not that a solution is impossible. It does not add facets, infer constraints, change angles or optimize optics. Searches run in a cancellable background job.
 
 ## Import source designs and review gears
+
+![The Import / gear review window for an ASC file](docs/images/import.png)
 
 **File > Open** and **Browse designs** accept `.gemcraft`, `.gcs`, `.gem` and `.asc`. Source imports first open a review; your current committed design stays unchanged until you choose **Open source geometry** or **Open editable copy**. The normal unsaved-change prompt protects the existing design. Parsing and browser previews run in background jobs. Cancel leaves the document intact.
 
@@ -196,6 +234,8 @@ Standard source layouts are covered by the reference fixtures; unknown/malformed
 
 ## Scale and transform
 
+![The Scale / transform window](docs/images/transform.png)
+
 Use **File > Scale / transform** outside a tier edit. These operations work on committed geometry; applying clears the pending cut. Choose an operation and **Build preview**. Inspect the labeled viewport and per-tier angle, index and depth changes, then **Apply transform** or **Cancel**. Apply is one undo step. Details scroll while Apply/Cancel remain visible at the baseline window.
 
 The **Edit** menu also provides **Resize girdle…** and **Crown / pavilion tangent ratios…** with live shaded/detailed drafts, independent side controls and fine sliders. These preserve the outline, teeth, relationships and original rough when an exact map is possible; unsupported cases explain why and leave the design unchanged. See [proportion editing](docs/M5_PROPORTION_EDITING.md).
@@ -211,6 +251,8 @@ In **Axis proportions**, enable **Preview nearest whole teeth** and choose **Bui
 These are geometric operations, separate from optical angle optimization. Uniform scaling is also separate from **Rough dimensions**, which changes only the starting stock. After rotating a rough, those dimensions describe its local edges. Missing/invalid relationships remain explicit. If a candidate contains invalid tiers, review their errors and explicitly choose to retain them before applying.
 
 ## Order, information and browser
+
+![The Design information window](docs/images/information.png)
 
 Select a tier to reveal **Hide tier** or **Show tier**, and **Preform** below the cut list. Hiding updates both interactive previews by replaying the remaining solved planes. Construction and meetpoints still use every committed cut, as do measurements, analyses and exports. Imported GCS visibility flags use the same preview behavior. Both controls support Undo and persist in the design.
 
@@ -230,11 +272,15 @@ The left panel has **Construction** and **Instructions** views. Select a tier an
 
 ## Save and recovery
 
+![The File menu](docs/images/file-menu.png)
+
 **File > Save / Save as** writes versioned `.gemcraft` JSON containing dimensions, integer teeth, identities and relationships. Opening regenerates geometry. M5.4 reads versions 1–6. Frosted designs save as **version 6**. Designs using Hide or Preform alone use version 5. Other designs use version 4 with per-design material. Use Save as to keep supplied examples or older copies intact. Saves use atomic Windows replacement and keep the previous contents in a **`.gemcraft.bak`** file when overwriting.
 
 An asterisk marks unsaved changes. New/Open/Close offers Save, Discard or Cancel for the committed design. Pending previews are not saved until CUT/APPLY. Recovery snapshots changed committed designs every 30 seconds; **File > Write recovery now** forces a snapshot. A later launch offers an unsaved recovered copy without overwriting the original design. Recovery errors appear in File. Recovery is crash protection, not a replacement for Save. The optional clean-session setting restores the last saved baseline after a normal close, never discarded edits or an old undo stack. Crash recovery takes priority. Another window cannot restore or overwrite the owner's session. If the original saved file changed or disappeared, restoration opens an unsaved copy and explains why.
 
 ## Controls
+
+![The gear rim, symmetry, Material strip and view controls](docs/images/controls.png)
 
 | Control | Action |
 |---|---|
@@ -257,6 +303,8 @@ An asterisk marks unsaved changes. New/Open/Close offers Save, Discard or Cancel
 The depth field and full-range slider stay visible above CUT/APPLY at the baseline layout. Extra tier/angle controls scroll separately. Hold Shift during a drag for fine depth; **Fine active** beside Depth confirms Shift is detected. Modifier changes do not move the depth by themselves, and mouse-up keeps any final fine segment at fine sensitivity even if Shift was released first. Direct numeric entry remains available. Angle nudges use 0.01°. Calculations retain f64 precision; display rounding does not change an untouched authoritative value.
 
 ## Quarter and halfway index guides
+
+![Crown view with the index guides on the ring around the stone](docs/images/index-guides.png)
 
 **Index guides** shows the latest valid directional tier's cuts in green, quarter/three-quarter points in blue, and halfway points in purple. They appear on the draggable rim and on the numbered ring around the stone in **Crown** and **Pavilion** views. The reference is the last useful tier in construction order; a flat table/culet is skipped. Uneven/asymmetric tooth sets use each actual gap separately. Changing cutting-instruction order does not change this reference.
 
@@ -293,3 +341,5 @@ The ZIP includes a static C runtime, dependency notices, design/lighting/synthet
 ## License
 
 GemCraft is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). You may use, study, change and share it for any noncommercial purpose: personal use, hobby cutting, study and research, and use by charities, schools and public bodies. As an additional permission from the copyright holder, hobby cutters may use GemCraft to design and cut stones they occasionally sell. Selling GemCraft itself, or using it in a faceting business or for paid cutting work, needs separate permission from the copyright holder. Third-party components keep their own licenses; see `THIRD_PARTY_NOTICES.txt` in each package.
+
+The **Round Brilliant Highlite** example (`assets/examples/Round Brilliant Highlite.gemcraft`) is Evan A. Williams's design from Australian Facet Designs (1994), published on [facetdiagrams.org](https://facetdiagrams.org/diagram/01-554-round-brilliant-highlite/) under CC BY-SA. That file and the screenshots in `docs/images` that show it are shared under the same CC BY-SA license, not PolyForm Noncommercial.

@@ -29,6 +29,9 @@ mod imports_ui;
 #[cfg(test)]
 #[path = "offscreen_ui.rs"]
 mod offscreen_ui;
+#[cfg(test)]
+#[path = "readme_shots.rs"]
+mod readme_shots;
 #[path = "symmetry_ui.rs"]
 mod symmetry_ui;
 #[path = "workspace.rs"]
