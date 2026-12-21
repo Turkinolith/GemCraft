@@ -2,7 +2,7 @@
 
 ## Open the offline library
 
-In GemCraft, choose **Tools > Design Library…** and select the folder containing `catalog.json`. You can also name that folder `DesignLibrary` and place it next to `GemCraft.exe` for automatic discovery. GemCraft remembers the folder you choose in `portable-data/preferences.json` and opens it by default until you choose another one. Keep `catalog.json`, `designs`, and `source` together. The source collection is stored separately from the portable application ZIP.
+GemCraft's public builds don't include a design collection. The browser opens a catalog folder you already have. In GemCraft, choose **Tools > Design Library…** and select the folder containing `catalog.json`. You can also name that folder `DesignLibrary` and place it next to `GemCraft.exe` for automatic discovery. GemCraft remembers the folder you choose in `portable-data/preferences.json` and opens it by default until you choose another one. Keep `catalog.json`, `designs`, and `source` together. The source collection is stored separately from the portable application ZIP.
 
 ### Preview designs
 
@@ -48,10 +48,28 @@ Designs and references come from the [Gemology Project Faceting Designs index](h
 }
 ```
 
-Create the workspace folder before starting the server. Each client process has its own document. The session supports opening catalog entries, starting a design, inspecting tiers, listing meetpoint targets, previewing and committing cuts, and undoing or redoing. Supply `--workspace` to open local design files and save new `.gemcraft` files. Saves require a new filename.
+Create the workspace folder before starting the server. Each client process has its own document. Supply `--workspace` to open local design files and to write saves, exports, PDFs and renders. Every file the server writes is a new file directly inside the workspace; it never overwrites one. `--library` is optional and enables the catalog tools.
+
+### Tools
+
+Every design tool works on the MCP session's design by default, or on the open desktop design with `"target":"desktop"`. Each change is one undo step.
+
+| Workflow | Tools |
+| --- | --- |
+| Open and save | `design_new`, `design_open` (.gemcraft, .gem, .asc, .gcs), `catalog_search`, `catalog_open`, `design_save` |
+| Read the design | `design_inspect`, `design_meet_targets`, `design_instructions` (cutting sequence with Cutting Assistant callouts) |
+| Cut | `design_preview_cut`, `design_commit_cut`, `design_undo`, `design_redo` |
+| Edit tiers | `design_edit_tier` (angle, depth, index teeth, meetpoints, name, cutting notes, hidden, preform), `design_delete_tier`, `design_reorder_tiers`, `design_set_finish` (frost or polish) |
+| Design settings | `design_set_properties` (title, author, date, shape, comments, print headers and footers, suitability ranges, gear, rough size, reversed instructions), `design_set_material` (preset or explicit RI, dispersion, colour and specific gravity) |
+| Analyze | `design_measure` (Size / Yield ratios and carat weight), `design_light_path`, `design_tilt_analysis`, `design_symmetry_check`, `design_optimizer_readiness` |
+| Optimize | `design_optimize` (optimize for FaceUp, Overall, Sparkle, Fire or Yield), `design_manual_optimizer` |
+| Transform | `design_transform` (uniform or per-axis scale, rotate by teeth, flip crown and pavilion, rotate one side, girdle thickness, tangent ratios) |
+| Output | `design_export` (.gem, .asc, .obj, .stl, .dxf), `design_print_pdf` (cutting sheet or sizing chart), `design_render` (PNG under bench, fire or studio lighting) |
+
+Optimizers, transforms, the symmetry check and readiness report a candidate first. Pass `"apply":true`, or the listed `apply_proposal` or `apply_edit` number, to apply it. `design_tilt_analysis`, `design_optimize` and `design_render` need a graphics processor.
 
 ## Connect to an open desktop design
 
 In GemCraft, choose **Tools > Local MCP connection…**, enable the connection, and choose **Copy connection code**. Start the MCP server with `--desktop` followed by the complete copied code. The code includes a key for a Windows named pipe restricted to the current Windows logon. Both modes can run in the same MCP server. Include `"target":"desktop"` for commands that should act on the open window. Update earlier configurations that used a session folder.
 
-Run `design_inspect` first to get the current `desktop_revision`. Include it as `expected_desktop_revision` when committing, undoing, or redoing. Finish or clear an active edit or cut preview before an agent changes the desktop design. Changes are undoable in GemCraft. Use GemCraft's regular Save command to save the open desktop design. Disconnect in the same Tools panel to revoke access. Enabling it again generates a fresh connection code.
+Run `design_inspect` first to get the current `desktop_revision`. Include it as `expected_desktop_revision` with every call that changes the design: cuts, undo and redo, tier and setting edits, and applied candidates. Analysis and output tools read the desktop design without it. Finish or clear an active edit or cut preview before an agent changes the desktop design. Changes are undoable in GemCraft. Use GemCraft's regular Save command to save the open desktop design. Disconnect in the same Tools panel to revoke access. Enabling it again generates a fresh connection code.

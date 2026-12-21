@@ -104,7 +104,12 @@ impl Playback {
         let mut checkpoints = vec![solid.clone()];
         let mut rows = vec![];
         let mut ordinal = 0;
-        let mut codes = std::collections::HashMap::<char, usize>::new();
+        // Codes named in tiers are reserved, so generated ones never repeat them.
+        let mut used: std::collections::HashSet<String> = doc
+            .tiers
+            .iter()
+            .filter_map(|t| tier_code(&t.name))
+            .collect();
         for (_, tier) in doc.instruction_tiers() {
             if tier.planes.is_empty() || tier.facets.len() != tier.planes.len() {
                 return Err("Tier has no valid authored planes.".into());
@@ -167,15 +172,23 @@ impl Playback {
             let code = tier_code(&tier.name).unwrap_or_else(|| {
                 let letter = if tier.spec.angle >= 89.99 {
                     'G'
+                } else if tier.spec.angle <= 0.01 {
+                    'T'
                 } else {
                     match tier.spec.side {
                         crate::geometry::Side::Pavilion => 'P',
                         crate::geometry::Side::Crown => 'C',
                     }
                 };
-                let n = codes.entry(letter).or_default();
-                *n += 1;
-                format!("{letter}{n}")
+                let mut candidates = (1..).map(|n| match (letter, n) {
+                    ('T', 1) => "T".to_owned(),
+                    _ => format!("{letter}{n}"),
+                });
+                let code = candidates
+                    .find(|c| !used.contains(c))
+                    .expect("unbounded codes");
+                used.insert(code.clone());
+                code
             });
             rows.push(Row {
                 id: tier.id,
@@ -653,6 +666,31 @@ mod tests {
         let mut p = Playback::new(&redundant).unwrap();
         p.act(Action::NextFacet).unwrap();
         assert!(p.snapshot().unwrap().no_material);
+    }
+    #[test]
+    fn generated_tier_codes_never_repeat_named_ones() {
+        let doc = crate::persistence::decode(include_bytes!(
+            "../assets/examples/Round Brilliant Highlite.gemcraft"
+        ))
+        .unwrap();
+        let p = Playback::new(&doc).unwrap();
+        let codes: Vec<_> = p.rows.iter().map(|r| r.code.as_str()).collect();
+        assert_eq!(
+            codes,
+            ["P1", "G1", "P2", "P3", "P4", "C1", "C2", "C3", "T", "C4"]
+        );
+        let mut a = doc.authoring();
+        a.tiers[5].name = "Crown mains".into();
+        let p = Playback::new(&Document::from_authoring(a).unwrap()).unwrap();
+        assert_eq!(p.rows[5].code, "C1");
+        let mut a = doc.authoring();
+        a.tiers[8].name = "C2 table".into();
+        a.tiers[6].name = "Crown stars".into();
+        let p = Playback::new(&Document::from_authoring(a).unwrap()).unwrap();
+        assert_eq!(
+            (p.rows[6].code.as_str(), p.rows[8].code.as_str()),
+            ("C5", "C2")
+        );
     }
     #[test]
     fn callouts_number_facets_and_name_the_meetpoints_they_are_cut_to() {

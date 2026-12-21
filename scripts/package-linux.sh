@@ -32,6 +32,7 @@ examples=(
     "assets/examples/Manual Square.gemcraft"
     "assets/examples/Girdle Phase Mismatch.gemcraft"
     "assets/examples/Optimizer Demo.gemcraft"
+    "assets/examples/Round Brilliant Highlite.gemcraft"
     "assets/examples/Studio light map.png"
     "assets/examples/Example lighting.json"
 )

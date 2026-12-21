@@ -1,7 +1,8 @@
 //! Local newline-delimited MCP server for GemCraft's design engine.
 use gemcraft::{
-    agent_api::DesignOperation,
+    agent_api::{self, DesignOperation},
     agent_bridge::{self, Request},
+    agent_tools,
     design_library::{Catalog, Query},
     file_access,
     geometry::{CutSpec, Side},
@@ -21,9 +22,10 @@ struct Session {
     library: Option<Catalog>,
     desktop: Option<String>,
     initialized: bool,
+    gpu: agent_tools::Gpu,
 }
 
-#[derive(Default, Deserialize)]
+#[derive(Clone, Copy, Default, Deserialize, PartialEq)]
 #[serde(rename_all = "snake_case")]
 enum Target {
     #[default]
@@ -31,7 +33,7 @@ enum Target {
     Desktop,
 }
 
-#[derive(Default, Deserialize)]
+#[derive(Clone, Default, Deserialize)]
 #[serde(default)]
 struct Routing {
     target: Target,
@@ -93,6 +95,98 @@ impl Session {
         self.workspace.as_deref().ok_or(
             "Start the MCP server with --workspace to enable local design reads and saves.".into(),
         )
+    }
+
+    /// A new file directly inside the MCP workspace with one of `extensions`.
+    fn output_path(&self, value: &Value, extensions: &[&str]) -> Result<PathBuf, String> {
+        let relative = Path::new(string_param(value, "path")?);
+        file_access::check_relative(relative)?;
+        let extension = relative
+            .extension()
+            .and_then(|e| e.to_str())
+            .map(str::to_ascii_lowercase);
+        if !matches!(
+            (relative.components().next(), relative.components().count()),
+            (Some(Component::Normal(_)), 1)
+        ) || extension.is_none_or(|e| !extensions.contains(&e.as_str()))
+        {
+            return Err(format!(
+                "Supply one new filename in the MCP workspace ending in .{}.",
+                extensions.join(", .")
+            ));
+        }
+        let workspace = self.workspace()?;
+        if workspace.canonicalize().map_err(|e| e.to_string())? != workspace {
+            return Err(
+                "The MCP workspace changed. Restart the server with its current path.".into(),
+            );
+        }
+        let path = workspace.join(relative);
+        if path.exists() {
+            return Err("That file already exists. Choose a new filename.".into());
+        }
+        Ok(path)
+    }
+
+    /// Run a workflow tool on a copy of the session or desktop design, then
+    /// install any change as one undo step and write any output file.
+    fn workflow(&mut self, name: &str, value: Value) -> Result<Value, String> {
+        let routing: Routing = args(value.clone())?;
+        let path = agent_tools::OUTPUTS
+            .iter()
+            .find(|(n, _)| *n == name)
+            .map(|(_, ext)| self.output_path(&value, ext))
+            .transpose()?;
+        let changes = agent_tools::changes_design(name, &value);
+        let (document, revision) = match routing.target {
+            Target::Session => (self.document.working_copy(), None),
+            Target::Desktop => {
+                let snapshot = self.route(
+                    Routing {
+                        target: Target::Desktop,
+                        expected_desktop_revision: None,
+                    },
+                    DesignOperation::Snapshot,
+                )?;
+                let text = snapshot["design"]["gemcraft"]
+                    .as_str()
+                    .ok_or("The desktop returned no design.")?;
+                let revision = snapshot["desktop_revision"]
+                    .as_str()
+                    .ok_or("The desktop returned no revision.")?
+                    .to_owned();
+                if changes
+                    && routing.expected_desktop_revision.as_deref() != Some(revision.as_str())
+                {
+                    return Err("The desktop revision changed. Inspect the active design before editing it.".into());
+                }
+                (persistence::decode(text.as_bytes())?, Some(revision))
+            }
+        };
+        let outcome = agent_tools::run(&document, name, &value, &mut self.gpu)?;
+        let mut result = json!({"result": outcome.report});
+        if let Some(draft) = outcome.design {
+            result["design"] = match routing.target {
+                Target::Session => {
+                    agent_api::install(&mut self.document, draft)?;
+                    self.inspect()?
+                }
+                Target::Desktop => self.route(
+                    Routing {
+                        target: Target::Desktop,
+                        expected_desktop_revision: revision,
+                    },
+                    DesignOperation::Install {
+                        gemcraft: agent_api::snapshot(&draft)?,
+                    },
+                )?,
+            };
+        }
+        if let (Some(path), Some(bytes)) = (path, outcome.file) {
+            persistence::atomic_create(&path, &bytes).map_err(|e| e.to_string())?;
+            result["path"] = json!(path);
+        }
+        Ok(result)
     }
 
     fn inspect(&mut self) -> Result<Value, String> {
@@ -191,29 +285,12 @@ impl Session {
                 )
             }
             "design_save" => {
-                let relative = Path::new(string_param(&value, "path")?);
-                file_access::check_relative(relative)?;
-                if !matches!(
-                    (relative.components().next(), relative.components().count()),
-                    (Some(Component::Normal(_)), 1)
-                ) || relative
-                    .extension()
-                    .is_none_or(|ext| !ext.eq_ignore_ascii_case("gemcraft"))
-                {
-                    return Err("Supply one new .gemcraft filename in the MCP workspace.".into());
-                }
-                let workspace = self.workspace()?;
-                if workspace.canonicalize().map_err(|e| e.to_string())? != workspace {
-                    return Err(
-                        "The MCP workspace changed. Restart the server with its current path."
-                            .into(),
-                    );
-                }
-                let path = workspace.join(relative);
+                let path = self.output_path(&value, &["gemcraft"])?;
                 persistence::atomic_create(&path, &persistence::encode(&self.document)?)
                     .map_err(|e| e.to_string())?;
                 Ok(json!({"path":path,"revision":self.document.revision}))
             }
+            name if agent_tools::handles(name) => self.workflow(name, value),
             _ => Err("Unknown GemCraft tool.".into()),
         }
     }
@@ -242,7 +319,7 @@ fn tools() -> Vec<Value> {
         "gear",
         "symmetry",
     ];
-    vec![
+    let mut list = vec![
         tool(
             "catalog_search",
             "Search the local design library. Filters combine with AND.",
@@ -309,6 +386,173 @@ fn tools() -> Vec<Value> {
             json!({"path":{"type":"string"}}),
             &["path"],
         ),
+    ];
+    list.extend(workflow_tools());
+    list
+}
+
+/// Edit, analysis, optimizer and output tools. Each accepts the routing fields;
+/// desktop edits need expected_desktop_revision from design_inspect.
+fn workflow_tools() -> Vec<Value> {
+    let with = |extra: Value| {
+        let mut p = json!({"target":{"enum":["session","desktop"],"default":"session"},
+            "expected_desktop_revision":{"type":"string","description":"Required when this call changes the desktop design. Use the token from design_inspect."}});
+        p.as_object_mut()
+            .unwrap()
+            .extend(extra.as_object().unwrap().clone());
+        p
+    };
+    let pair = json!({"type":"array","items":{"type":"number"},"minItems":2,"maxItems":2});
+    let apply = json!({"type":"boolean","default":false,"description":"Apply the candidate as one undo step. Otherwise only report it."});
+    let file = |ext: &str| json!({"type":"string","description":format!("New {ext} filename directly inside the MCP workspace.")});
+    vec![
+        tool(
+            "design_measure",
+            "Size/Yield measurements: length, width, height, volume, crown/pavilion/girdle, ratios (L/W, P/W, C/W, T/W, H/W, Vol/W³), rough retained and weight in carats for the design's material.",
+            with(json!({})),
+            &[],
+        ),
+        tool(
+            "design_instructions",
+            "The cutting sequence in instruction order with each facet's index, angle and Cutting Assistant meetpoint callout.",
+            with(json!({})),
+            &[],
+        ),
+        tool(
+            "design_edit_tier",
+            "Edit an existing tier: angle, depth, index teeth, meetpoints, name, cutting notes, hidden or preform. Dependent tiers regenerate. One undo step.",
+            with(
+                json!({"tier_id":{"type":"integer"},"angle_degrees":{"type":"number","minimum":0,"maximum":90},"depth_mm":{"type":"number"},
+                "teeth":{"type":"array","items":{"type":"integer","minimum":0},"description":"Index teeth for every facet of the tier."},
+                "meets":{"type":"array","items":{"type":"object"},"maxItems":2,"description":"Native Meet objects from design_meet_targets; an empty list frees the depth."},
+                "override_depth":{"type":"boolean"},"name":{"type":"string"},"cutting_notes":{"type":"string"},"hidden":{"type":"boolean"},"preform":{"type":"boolean"}}),
+            ),
+            &["tier_id"],
+        ),
+        tool(
+            "design_delete_tier",
+            "Delete a tier; later tiers regenerate. One undo step.",
+            with(json!({"tier_id":{"type":"integer"}})),
+            &["tier_id"],
+        ),
+        tool(
+            "design_reorder_tiers",
+            "Reorder the instruction sequence (cutting order) or the construction sequence. Give every tier id once.",
+            with(
+                json!({"order":{"type":"array","items":{"type":"integer"}},"sequence":{"enum":["instructions","construction"],"default":"instructions"}}),
+            ),
+            &["order"],
+        ),
+        tool(
+            "design_set_finish",
+            "Frost or polish facets. Omit facet_id to change every facet of the tier.",
+            with(
+                json!({"changes":{"type":"array","items":{"type":"object","properties":{"tier_id":{"type":"integer"},"facet_id":{"type":"integer"},"frosted":{"type":"boolean"}},"required":["tier_id","frosted"]}}}),
+            ),
+            &["changes"],
+        ),
+        tool(
+            "design_set_properties",
+            "Change design information (title, author, date, shape, comments, print headers and footers, suitability ranges), the default index gear, the rough size or reversed instruction order.",
+            with(
+                json!({"title":{"type":"string"},"author":{"type":"string"},"date":{"type":"string"},"shape":{"type":"string"},"comments":{"type":"string"},
+                "headers":{"type":"array","items":{"type":"string"},"minItems":3,"maxItems":3},"footers":{"type":"array","items":{"type":"string"},"minItems":4,"maxItems":4},
+                "ri_range":{"type":["array","null"],"items":{"type":"number"}},"size_range_mm":{"type":["array","null"],"items":{"type":"number"}},
+                "gear":{"type":"integer","minimum":3,"maximum":360},"rough_mm":{"type":"array","items":{"type":"number"},"minItems":3,"maxItems":3},"reverse_instructions":{"type":"boolean"}}),
+            ),
+            &[],
+        ),
+        tool(
+            "design_set_material",
+            "Set the shared material from a preset and/or explicit optical values. Used by renders, analysis, optimizers, weight and print sheets.",
+            with(
+                json!({"preset":{"enum":agent_tools::preset_names()},"name":{"type":"string"},"refractive_index":{"type":"number"},"dispersion":{"type":"number","description":"B–G dispersion"},
+                "color_srgb":{"type":"array","items":{"type":"integer","minimum":0,"maximum":255},"minItems":3,"maxItems":3},"specific_gravity":{"type":"number"}}),
+            ),
+            &[],
+        ),
+        tool(
+            "design_light_path",
+            "Trace one diagnostic ray through the stone (Light Path Viewer). Defaults to a ray straight down through the table, slightly off centre.",
+            with(
+                json!({"origin_mm":{"type":"array","items":{"type":"number"},"minItems":3,"maxItems":3},"direction":{"type":"array","items":{"type":"number"},"minItems":3,"maxItems":3}}),
+            ),
+            &[],
+        ),
+        tool(
+            "design_tilt_analysis",
+            "Tilt Performance: light return, window and head shadow while rocking the stone about X and Y. Needs a graphics processor.",
+            with(
+                json!({"range_degrees":{"type":"integer","minimum":0,"maximum":90,"default":30},"step_degrees":{"type":"integer","minimum":1,"maximum":5,"default":3},
+                "resolution":{"type":"integer","minimum":32,"maximum":256,"default":128},"head_shadow_degrees":{"type":"number","minimum":0,"maximum":30,"default":10}}),
+            ),
+            &[],
+        ),
+        tool(
+            "design_optimize",
+            "Optimize for an objective: search pavilion and crown angle scales for the best FaceUp, Overall, Sparkle, Fire or Yield score (Auto Optimizer). Needs a graphics processor.",
+            with(
+                json!({"objective":{"enum":agent_tools::objective_names()},"pavilion_percent":pair.clone(),"crown_percent":pair.clone(),
+                "divisions":{"type":"integer","minimum":2,"maximum":9,"default":5},"apply":apply.clone()}),
+            ),
+            &["objective"],
+        ),
+        tool(
+            "design_manual_optimizer",
+            "Manual Optimizer: scale pavilion and crown angles by a percentage (100 = unchanged) and report the candidate.",
+            with(
+                json!({"pavilion_percent":{"type":"number"},"crown_percent":{"type":"number"},"apply":apply.clone()}),
+            ),
+            &["pavilion_percent", "crown_percent"],
+        ),
+        tool(
+            "design_optimizer_readiness",
+            "Check whether the optimizers can run on this design and list angle-preserving tier edits that prepare it.",
+            with(
+                json!({"apply_edit":{"type":"integer","minimum":0,"description":"Apply this listed edit."}}),
+            ),
+            &[],
+        ),
+        tool(
+            "design_symmetry_check",
+            "Girdle symmetry check: measure how evenly the girdle outline repeats and list repairs.",
+            with(
+                json!({"girdle_tier_id":{"type":"integer"},"side":{"enum":["Crown","Pavilion"],"default":"Pavilion"},"order":{"type":"integer","minimum":1,"default":8},
+                "tolerance_mm":{"type":"number","default":0.001},"apply_proposal":{"type":"integer","minimum":0,"description":"Apply this listed repair."}}),
+            ),
+            &[],
+        ),
+        tool(
+            "design_transform",
+            "Scale / transform: uniform or per-axis scale, rotate by teeth, flip crown and pavilion, rotate one side, change girdle thickness or set tangent ratios.",
+            with(
+                json!({"transform":{"type":"object","description":"kind is one of uniform {factor}, axes {factors:[x,y,z], nearest_teeth}, rotate_teeth {teeth}, flip_crown_pavilion, rotate_sides {pavilion_teeth, crown_teeth, lock_outline}, girdle_percent {percent}, tangent_ratios {pavilion, crown}.",
+                "properties":{"kind":{"enum":["uniform","axes","rotate_teeth","flip_crown_pavilion","rotate_sides","girdle_percent","tangent_ratios"]}},"required":["kind"]},"apply":apply}),
+            ),
+            &["transform"],
+        ),
+        tool(
+            "design_export",
+            "Export the committed stone to the MCP workspace as GemCad .gem/.asc, OBJ, STL or DXF (format from the extension).",
+            with(json!({"path":file(".gem, .asc, .obj, .stl or .dxf")})),
+            &["path"],
+        ),
+        tool(
+            "design_print_pdf",
+            "Write a US Letter PDF cutting sheet, or the actual-size sizing chart, to the MCP workspace.",
+            with(
+                json!({"path":file(".pdf"),"layout":{"enum":["modern","classic"],"default":"modern"},"abbreviated_annotations":{"type":"boolean"},"size_chart":{"type":"boolean"}}),
+            ),
+            &["path"],
+        ),
+        tool(
+            "design_render",
+            "Render the face-up stone in its material to a PNG in the MCP workspace. Needs a graphics processor.",
+            with(
+                json!({"path":file(".png"),"lighting":{"enum":["bench","fire","studio"],"default":"bench"},"size":{"type":"integer","minimum":64,"maximum":2048,"default":800},"samples":{"type":"integer","minimum":1,"maximum":256,"default":64}}),
+            ),
+            &["path"],
+        ),
     ]
 }
 
@@ -366,6 +610,7 @@ fn main() -> Result<(), String> {
         library: None,
         desktop: None,
         initialized: false,
+        gpu: Default::default(),
     };
     let mut args = std::env::args_os().skip(1);
     while let Some(option) = args.next() {
@@ -431,6 +676,7 @@ mod tests {
             library: None,
             desktop: None,
             initialized: true,
+            gpu: Default::default(),
         };
         let args = || json!({"path": "round.gemcraft"});
         for tool in ["design_open", "design_save"] {

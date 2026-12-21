@@ -1,6 +1,6 @@
 # GemCraft
 
-Offline gemstone faceting workspace for Windows, macOS and Linux. **GemCraft 1.0.1** includes the design library, live meetpoint reference geometry, a Cutting Assistant you can follow on a phone or tablet at the machine, and a hardened local Model Context Protocol (MCP) connection. See the [library and MCP setup guide](docs/DESIGN_LIBRARY_AND_MCP.md) and [release security review](docs/RELEASE_SECURITY.md).
+Offline gemstone faceting workspace for Windows, macOS and Linux. **GemCraft 1.0.2** includes live meetpoint reference geometry, a Cutting Assistant you can follow on a phone or tablet at the machine, a design library browser, and a hardened local Model Context Protocol (MCP) connection. An AI assistant connected through it can run the whole design workflow: open and save stones, cut and edit tiers, set the material, analyze, optimize, transform, export and print. See the [library and MCP setup guide](docs/DESIGN_LIBRARY_AND_MCP.md) and [release security review](docs/RELEASE_SECURITY.md).
 
 ![GemCraft main window with the Round Brilliant Highlite example open and a pending crown recut](docs/images/main-window.png)
 
@@ -32,10 +32,10 @@ While dragging the gear rim, the cutting viewport now shows a smooth rotating di
 
 No account or network connection is required, only a graphics driver. See [installing GemCraft](docs/INSTALLING.md) for details.
 
-- **Windows installer:** run `GemCraft-1.0.1-x64.msi`. It adds GemCraft to the Start menu and desktop, opens `.gemcraft` designs on double-click, and appears in Add or Remove Programs.
-- **Windows portable:** extract `GemCraft-1.0.1-win64.zip` into a writable folder and open **GemCraft.exe**.
-- **Linux:** install `gemcraft_1.0.1_amd64.deb` (Ubuntu 22.04 or later, Debian 12), or extract `GemCraft-1.0.1-linux-x86_64.tar.gz` and run `gemcraft`.
-- **macOS 11 or later:** open `GemCraft-1.0.1-macos.dmg` and drag GemCraft to Applications. The app is not notarized, so the first time, right-click it and choose **Open**. M5.1 passes extracted-package startup and scoped native proportion editing, saving, reopening and undo checks, plus simulated input and offscreen GPU UI checks. Native displayed FPS and broader DPI/input verification remain open. Historical PDF and format evidence retains its original build and scope.
+- **Windows installer:** run `GemCraft-1.0.2-x64.msi`. It adds GemCraft to the Start menu and desktop, opens `.gemcraft` designs on double-click, and appears in Add or Remove Programs.
+- **Windows portable:** extract `GemCraft-1.0.2-win64.zip` into a writable folder and open **GemCraft.exe**.
+- **Linux:** install `gemcraft_1.0.2_amd64.deb` (Ubuntu 22.04 or later, Debian 12), or extract `GemCraft-1.0.2-linux-x86_64.tar.gz` and run `gemcraft`.
+- **macOS 11 or later:** open `GemCraft-1.0.2-macos.dmg` and drag GemCraft to Applications. The app is not notarized, so the first time, right-click it and choose **Open**. M5.1 passes extracted-package startup and scoped native proportion editing, saving, reopening and undo checks, plus simulated input and offscreen GPU UI checks. Native displayed FPS and broader DPI/input verification remain open. Historical PDF and format evidence retains its original build and scope.
 
 The portable ZIP and tarball ship a `portable-data` folder beside the program; while it exists, it holds recovery, preferences, recent-file paths and optional clean-session data, and outputs default to the program folder. Installed copies keep this data in your user profile instead (`%APPDATA%\GemCraft`, `~/Library/Application Support/GemCraft` or `~/.local/share/gemcraft`) and default outputs to `Documents/GemCraft`. If the data folder cannot be written, the app indicates session-only mode; File > Save can still write to a folder you choose. `GEMCRAFT_DATA_DIR` explicitly selects another data folder. One window owns recovery for each portable folder; additional windows show a warning and can still use native Save. Separate extracted folders provide independent recovery sessions.
 

@@ -26,11 +26,20 @@ pub enum DesignOperation {
     },
     Undo,
     Redo,
+    /// The whole design as compact .gemcraft JSON, for tools that work on a copy.
+    Snapshot,
+    /// Replace the design with an edited copy as one undo step.
+    Install {
+        gemcraft: String,
+    },
 }
 
 impl DesignOperation {
     pub fn changes_design(&self) -> bool {
-        matches!(self, Self::CommitCut { .. } | Self::Undo | Self::Redo)
+        matches!(
+            self,
+            Self::CommitCut { .. } | Self::Undo | Self::Redo | Self::Install { .. }
+        )
     }
 
     pub fn run(self, doc: &mut Document) -> Result<Value, String> {
@@ -76,11 +85,33 @@ impl DesignOperation {
                 }
                 Ok(inspect(doc))
             }
+            Self::Snapshot => Ok(json!({"gemcraft":snapshot(doc)?})),
+            Self::Install { gemcraft } => {
+                install(doc, crate::persistence::decode(gemcraft.as_bytes())?)?;
+                Ok(inspect(doc))
+            }
         }
     }
 }
 
-fn inspect(doc: &Document) -> Value {
+/// Compact .gemcraft text for the design.
+pub fn snapshot(doc: &Document) -> Result<String, String> {
+    let bytes = crate::persistence::encode(doc)?;
+    serde_json::from_slice::<Value>(&bytes)
+        .map(|v| v.to_string())
+        .map_err(|e| e.to_string())
+}
+
+/// Replace `doc` with `draft`, material included, as one undo step.
+pub fn install(doc: &mut Document, draft: Document) -> Result<(), String> {
+    let draft = Document::from_authoring(draft.authoring())?;
+    let material = draft.material();
+    material.validate()?;
+    doc.apply_candidate(draft);
+    doc.set_material(material, false)
+}
+
+pub fn inspect(doc: &Document) -> Value {
     let m = Measurements::from_document(doc).ok();
     let warnings: Vec<_> = doc
         .tiers

@@ -45,7 +45,7 @@ mv "$app/Contents/MacOS/gemcraft" "$app/Contents/MacOS/GemCraft"
 
 resources="$app/Contents/Resources"
 for f in "Meetpoint Demo.gemcraft" "Manual Square.gemcraft" "Girdle Phase Mismatch.gemcraft" \
-         "Optimizer Demo.gemcraft" "Studio light map.png" "Example lighting.json"; do
+         "Optimizer Demo.gemcraft" "Round Brilliant Highlite.gemcraft" "Studio light map.png" "Example lighting.json"; do
     cp "assets/examples/$f" "$resources/Examples/"
 done
 cp tests/fixtures/interchange/off_tooth.asc "$resources/Examples/Off-tooth Gear Review.asc"

@@ -1,5 +1,6 @@
 pub mod agent_api;
 pub mod agent_bridge;
+pub mod agent_tools;
 pub mod assets;
 pub mod auto_optimizer;
 pub mod bench;

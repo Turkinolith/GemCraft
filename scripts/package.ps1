@@ -38,6 +38,7 @@ try {
     Copy-Item -LiteralPath 'assets/examples/Manual Square.gemcraft' -Destination $examplesDir
     Copy-Item -LiteralPath 'assets/examples/Girdle Phase Mismatch.gemcraft' -Destination $examplesDir
     Copy-Item -LiteralPath 'assets/examples/Optimizer Demo.gemcraft' -Destination $examplesDir
+    Copy-Item -LiteralPath 'assets/examples/Round Brilliant Highlite.gemcraft' -Destination $examplesDir
     Copy-Item -LiteralPath 'tests/fixtures/interchange/off_tooth.asc' -Destination (Join-Path $examplesDir 'Off-tooth Gear Review.asc')
     Copy-Item -LiteralPath 'assets/examples/Studio light map.png' -Destination $examplesDir
     Copy-Item -LiteralPath 'assets/examples/Example lighting.json' -Destination $examplesDir
@@ -87,6 +88,7 @@ try {
     $packageFiles += Join-Path $examplesDir 'Manual Square.gemcraft'
     $packageFiles += Join-Path $examplesDir 'Girdle Phase Mismatch.gemcraft'
     $packageFiles += Join-Path $examplesDir 'Optimizer Demo.gemcraft'
+    $packageFiles += Join-Path $examplesDir 'Round Brilliant Highlite.gemcraft'
     $packageFiles += Join-Path $examplesDir 'Off-tooth Gear Review.asc'
     $packageFiles += Join-Path $examplesDir 'Studio light map.png'
     $packageFiles += Join-Path $examplesDir 'Example lighting.json'

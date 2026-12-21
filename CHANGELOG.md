@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2
+
+- **MCP covers the whole design workflow.** Besides opening, cutting and saving, an AI assistant can now edit, delete and reorder tiers, frost facets, change design information, gear, rough size and material, read Size / Yield measurements and the cutting sequence, trace light paths, run Tilt Performance, the girdle symmetry check and optimizer readiness, optimize for light return, sparkle, fire or yield, use the Manual Optimizer and Scale / transform, and export, print PDFs or render PNGs. Every tool works on the MCP session or the open desktop design. See the [library and MCP guide](docs/DESIGN_LIBRARY_AND_MCP.md#tools).
+- **New example: Round Brilliant Highlite** by Evan A. Williams, in quartz, under CC BY-SA.
+- **Cutting Assistant tier codes.** A tier without a code in its name, such as a table named "T", no longer takes a code another tier already uses. The table is called T.
+- The README now has screenshots of every tool.
+
 ## 1.0.1
 
 First public release.

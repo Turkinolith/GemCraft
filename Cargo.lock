@@ -816,7 +816,7 @@ dependencies = [
 
 [[package]]
 name = "gemcraft"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "eframe",
  "image",

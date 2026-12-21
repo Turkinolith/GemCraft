@@ -20,7 +20,7 @@ fn muted() -> Color32 {
 fn panel() -> Color32 {
     crate::theme::current().panel
 }
-pub const BUILD: &str = "1.0.1";
+pub const BUILD: &str = "1.0.2";
 const MAST_PANEL_WIDTH: f32 = 264.0;
 #[path = "editing.rs"]
 mod editing;
@@ -2008,7 +2008,13 @@ mod workflow_tests {
         let bridge = Bridge::enable().unwrap();
         let code = bridge.connection_code().to_owned();
         app.agent_bridge = Some(bridge);
-        let mut request = |code: &str, operation, expected_desktop_revision| {
+        fn request(
+            app: &mut GemCraft,
+            ctx: &egui::Context,
+            code: &str,
+            operation: DesignOperation,
+            expected_desktop_revision: Option<String>,
+        ) -> Result<serde_json::Value, String> {
             let code = code.to_owned();
             let worker = std::thread::spawn(move || {
                 agent_bridge::call(
@@ -2021,11 +2027,11 @@ mod workflow_tests {
             });
             let deadline = Instant::now() + Duration::from_secs(6);
             while !worker.is_finished() && Instant::now() < deadline {
-                app.poll_agent(&ctx);
+                app.poll_agent(ctx);
                 std::thread::sleep(Duration::from_millis(15));
             }
             worker.join().unwrap()
-        };
+        }
         let (endpoint, key) = code.split_once('#').unwrap();
         let invalid_key = format!(
             "{endpoint}#{}{}",
@@ -2033,11 +2039,11 @@ mod workflow_tests {
             &key[1..]
         );
         assert!(
-            request(&invalid_key, DesignOperation::Inspect, None)
+            request(&mut app, &ctx, &invalid_key, DesignOperation::Inspect, None)
                 .unwrap_err()
                 .contains("connection code")
         );
-        let inspect = request(&code, DesignOperation::Inspect, None).unwrap();
+        let inspect = request(&mut app, &ctx, &code, DesignOperation::Inspect, None).unwrap();
         let token = inspect["desktop_revision"].as_str().unwrap().to_owned();
         let cut = || DesignOperation::CommitCut {
             spec: CutSpec {
@@ -2047,18 +2053,62 @@ mod workflow_tests {
             meets: vec![],
         };
         assert!(
-            request(&code, cut(), Some("stale".into()))
+            request(&mut app, &ctx, &code, cut(), Some("stale".into()))
                 .unwrap_err()
                 .contains("revision changed")
         );
-        let updated = request(&code, cut(), Some(token.clone())).unwrap();
+        let updated = request(&mut app, &ctx, &code, cut(), Some(token.clone())).unwrap();
         assert_ne!(updated["desktop_revision"], token);
         assert_eq!(updated["design"]["tiers"].as_array().unwrap().len(), 1);
         let current = updated["desktop_revision"].as_str().unwrap().to_owned();
         assert_eq!(
-            request(&code, DesignOperation::Undo, Some(current)).unwrap()["design"]["tiers"],
+            request(&mut app, &ctx, &code, DesignOperation::Undo, Some(current)).unwrap()["design"]
+                ["tiers"],
             serde_json::json!([])
         );
+        // Workflow tools edit a snapshot and install it as one undo step.
+        app.doc = gemcraft::optimizer::demo().working_copy();
+        app.sync_material();
+        let snapshot = request(&mut app, &ctx, &code, DesignOperation::Snapshot, None).unwrap();
+        let token = snapshot["desktop_revision"].as_str().unwrap().to_owned();
+        let copy = gemcraft::persistence::decode(
+            snapshot["design"]["gemcraft"].as_str().unwrap().as_bytes(),
+        )
+        .unwrap();
+        let mut gpu = gemcraft::agent_tools::Gpu::default();
+        let edited = gemcraft::agent_tools::run(
+            &copy,
+            "design_set_material",
+            &serde_json::json!({"preset":"Quartz"}),
+            &mut gpu,
+        )
+        .unwrap()
+        .design
+        .unwrap();
+        let edited = gemcraft::agent_tools::run(
+            &edited,
+            "design_edit_tier",
+            &serde_json::json!({"tier_id":copy.tiers[0].id,"name":"Agent tier"}),
+            &mut gpu,
+        )
+        .unwrap()
+        .design
+        .unwrap();
+        let install = || DesignOperation::Install {
+            gemcraft: gemcraft::agent_api::snapshot(&edited).unwrap(),
+        };
+        assert!(
+            request(&mut app, &ctx, &code, install(), Some("stale".into()))
+                .unwrap_err()
+                .contains("revision changed")
+        );
+        let installed = request(&mut app, &ctx, &code, install(), Some(token)).unwrap();
+        assert_eq!(installed["design"]["tiers"][0]["name"], "Agent tier");
+        app.sync_material();
+        assert_eq!(app.stone.name, "Quartz");
+        assert!(app.doc.undo());
+        assert_eq!(app.doc.tiers[0].name, copy.tiers[0].name);
+        assert_eq!(app.doc.material(), copy.material());
         drop(app.agent_bridge.take());
         assert!(
             agent_bridge::call(
