@@ -48,6 +48,7 @@ fill() {
     install -m 755 target/release/gemcraft "$dir/gemcraft"
     install -m 755 target/release/gemcraft-mcp "$dir/gemcraft-mcp"
     install -m 644 README.md "$dir/README.md"
+    install -m 644 LICENSE.md "$dir/LICENSE.md"
     for f in "${examples[@]}"; do install -m 644 "$f" "$dir/Examples/"; done
     install -m 644 tests/fixtures/interchange/off_tooth.asc "$dir/Examples/Off-tooth Gear Review.asc"
     for f in DLIST.DBF GASC0101.STO README.md; do

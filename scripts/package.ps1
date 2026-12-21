@@ -26,6 +26,7 @@ try {
     Copy-Item -LiteralPath target/release/gemcraft.exe -Destination (Join-Path $packageDir 'GemCraft.exe')
     Copy-Item -LiteralPath target/release/gemcraft-mcp.exe -Destination (Join-Path $packageDir 'GemCraftMcp.exe')
     Copy-Item -LiteralPath README.md -Destination $packageDir
+    Copy-Item -LiteralPath LICENSE.md -Destination $packageDir
     # The portable-data folder marks the zip as portable: settings stay beside the program.
     $portableDir = Join-Path $packageDir 'portable-data'
     New-Item -ItemType Directory -Force -Path $portableDir | Out-Null
@@ -81,7 +82,7 @@ try {
     [System.IO.File]::WriteAllText($noticePath, $notices.ToString())
     $archivePath = Join-Path $projectRoot "dist/$packageName.zip"
     # Explicit allowlist: never package a test session's portable-data or unrelated files.
-    $packageFiles = @('GemCraft.exe', 'GemCraftMcp.exe', 'README.md', 'THIRD_PARTY_NOTICES.txt') | ForEach-Object { Join-Path $packageDir $_ }
+    $packageFiles = @('GemCraft.exe', 'GemCraftMcp.exe', 'README.md', 'LICENSE.md', 'THIRD_PARTY_NOTICES.txt') | ForEach-Object { Join-Path $packageDir $_ }
     $packageFiles += Join-Path $examplesDir 'Meetpoint Demo.gemcraft'
     $packageFiles += Join-Path $examplesDir 'Manual Square.gemcraft'
     $packageFiles += Join-Path $examplesDir 'Girdle Phase Mismatch.gemcraft'

@@ -290,3 +290,6 @@ Release packages, which never overwrite an earlier build (bump `BUILD` in `src/a
 
 The ZIP includes a static C runtime, dependency notices, design/lighting/synthetic-collection examples and the offline guides linked above. `--diagnostics` writes opt-in local geometry/UI/optics diagnostics in portable-data; those are not design files. Nothing is transmitted. Additional architecture, milestone evidence and parity tracking remain in the source workspace.
 
+## License
+
+GemCraft is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). You may use, study, change and share it for any noncommercial purpose: personal use, hobby cutting, study and research, and use by charities, schools and public bodies. Selling GemCraft or using it for commercial work needs separate permission from the copyright holder. Third-party components keep their own licenses; see `THIRD_PARTY_NOTICES.txt` in each package.

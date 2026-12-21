@@ -65,6 +65,9 @@
       <Component Id="Readme">
         <File Source="$(var.Source)/README.md" KeyPath="yes" />
       </Component>
+      <Component Id="License">
+        <File Source="$(var.Source)/LICENSE.md" KeyPath="yes" />
+      </Component>
       <Component Id="Notices">
         <File Source="$(var.Source)/THIRD_PARTY_NOTICES.txt" KeyPath="yes" />
       </Component>

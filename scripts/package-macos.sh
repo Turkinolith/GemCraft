@@ -57,7 +57,7 @@ for f in MATERIAL_PRESETS.md M3_OPTICAL_PREVIEW.md M4_EXPORTS.md M4_PDF_PRINTING
          M5_PROPORTION_EDITING.md DESIGN_LIBRARY_AND_MCP.md RELEASE_SECURITY.md BENCH_COMPANION.md INSTALLING.md; do
     cp "docs/$f" "$resources/docs/"
 done
-cp README.md "$resources/"
+cp README.md LICENSE.md "$resources/"
 cargo metadata --locked --filter-platform aarch64-apple-darwin --format-version 1 |
     python3 scripts/notices.py > "$resources/THIRD_PARTY_NOTICES.txt"
 
