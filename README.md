@@ -292,4 +292,4 @@ The ZIP includes a static C runtime, dependency notices, design/lighting/synthet
 
 ## License
 
-GemCraft is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). You may use, study, change and share it for any noncommercial purpose: personal use, hobby cutting, study and research, and use by charities, schools and public bodies. Selling GemCraft or using it for commercial work needs separate permission from the copyright holder. Third-party components keep their own licenses; see `THIRD_PARTY_NOTICES.txt` in each package.
+GemCraft is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). You may use, study, change and share it for any noncommercial purpose: personal use, hobby cutting, study and research, and use by charities, schools and public bodies. As an additional permission from the copyright holder, hobby cutters may use GemCraft to design and cut stones they occasionally sell. Selling GemCraft itself, or using it in a faceting business or for paid cutting work, needs separate permission from the copyright holder. Third-party components keep their own licenses; see `THIRD_PARTY_NOTICES.txt` in each package.
