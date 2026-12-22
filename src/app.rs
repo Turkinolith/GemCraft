@@ -20,7 +20,7 @@ fn muted() -> Color32 {
 fn panel() -> Color32 {
     crate::theme::current().panel
 }
-pub const BUILD: &str = "1.0.2";
+pub const BUILD: &str = "1.0.3";
 const MAST_PANEL_WIDTH: f32 = 264.0;
 #[path = "editing.rs"]
 mod editing;

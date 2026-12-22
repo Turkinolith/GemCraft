@@ -4,15 +4,15 @@ GemCraft 1.0 runs on Windows 10/11 (x64), macOS 11 or later (Apple silicon and I
 
 ## Windows
 
-**Installer (`GemCraft-1.0.2-x64.msi`).** Double-click it and follow the steps. It installs to `Program Files\GemCraft` and adds GemCraft to the Start menu and the desktop. It also opens `.gemcraft` designs on double-click. Installing a newer version replaces the old one. Remove GemCraft in **Settings › Apps › Installed apps**; your settings and designs are kept.
+**Installer (`GemCraft-1.0.3-x64.msi`).** Double-click it and follow the steps. It installs to `Program Files\GemCraft` and adds GemCraft to the Start menu and the desktop. It also opens `.gemcraft` designs on double-click. Installing a newer version replaces the old one. Remove GemCraft in **Settings › Apps › Installed apps**; your settings and designs are kept.
 
 The installer is not code-signed yet. If Windows SmartScreen says it "protected your PC", choose **More info › Run anyway**.
 
-**Portable (`GemCraft-1.0.2-win64.zip`).** Extract the whole ZIP into a writable folder, for example on a USB stick, and open `GemCraft.exe`. Nothing is installed.
+**Portable (`GemCraft-1.0.3-win64.zip`).** Extract the whole ZIP into a writable folder, for example on a USB stick, and open `GemCraft.exe`. Nothing is installed.
 
 ## macOS
 
-Open `GemCraft-1.0.2-macos.dmg` and drag **GemCraft** onto **Applications**. The app is not notarized by Apple, so the first time, right-click (or Control-click) GemCraft in Applications, choose **Open**, then **Open** again. After that it opens normally.
+Open `GemCraft-1.0.3-macos.dmg` and drag **GemCraft** onto **Applications**. The app is not notarized by Apple, so the first time, right-click (or Control-click) GemCraft in Applications, choose **Open**, then **Open** again. After that it opens normally.
 
 The first time you turn on **Phone / tablet** in the Cutting Assistant, macOS asks whether GemCraft may find devices on your local network. Allow it so your phone can connect.
 
@@ -20,15 +20,15 @@ To open a design, use **File › Open** in GemCraft. Double-clicking `.gemcraft`
 
 ## Linux
 
-**Debian and Ubuntu (`gemcraft_1.0.2_amd64.deb`).** Requires Ubuntu 22.04 or later, or Debian 12 or later:
+**Debian and Ubuntu (`gemcraft_1.0.3_amd64.deb`).** Requires Ubuntu 22.04 or later, or Debian 12 or later:
 
 ```
-sudo apt install ./gemcraft_1.0.2_amd64.deb
+sudo apt install ./gemcraft_1.0.3_amd64.deb
 ```
 
 GemCraft appears in the applications menu, and `.gemcraft` designs open in it. Remove it with `sudo apt remove gemcraft`.
 
-**Any distribution (`GemCraft-1.0.2-linux-x86_64.tar.gz`).** Extract it and run `./gemcraft` in the extracted folder. It needs GTK 3 and xkbcommon, which desktop distributions include, and works on X11 and Wayland.
+**Any distribution (`GemCraft-1.0.3-linux-x86_64.tar.gz`).** Extract it and run `./gemcraft` in the extracted folder. It needs GTK 3 and xkbcommon, which desktop distributions include, and works on X11 and Wayland.
 
 ## Where GemCraft keeps your data
 
