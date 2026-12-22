@@ -1,6 +1,6 @@
 # M2 parametric design — requirements refinement
 
-Status: requirements locked on 5 November 2026. All 15 questions and the two final follow-ups are answered. M2.1 candidate 0.2.0-m2.1.5 implements the first delivery increment; M2.2/M2.3 and full milestone acceptance remain pending. Evidence and limits are in M2_TEST_REPORT.md. Remaining algorithm, tolerance and file-format details are engineering decisions within this scope.
+Status: requirements locked on 5 November 2026.
 
 ## Confirmed scope
 
@@ -77,7 +77,7 @@ This sequence orders the already agreed M2 scope. It does not defer agreed M2 fe
 
 ## Reference case — Gram Lone Star
 
-The user supplied [Jeff R. Graham's Gram Lone Star](http://www.jewelcutter.com/graham/designs/gram_lone_star.shtml) to illustrate layered meetpoint construction. Its HTML cutting instructions were retrieved on 4 November 2026 over HTTP after the web browser fetch failed. Preserved source: `output/reference/gram_lone_star.html`. This is reference evidence, not an implemented import or a passing geometry fixture.
+[Jeff R. Graham's Gram Lone Star](http://www.jewelcutter.com/graham/designs/gram_lone_star.shtml) is a good illustration of layered meetpoint construction.
 
 The page specifies an 80-position gear and fivefold mirror symmetry. Its dependency structure includes:
 

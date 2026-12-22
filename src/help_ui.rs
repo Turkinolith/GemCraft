@@ -1,5 +1,5 @@
 use eframe::egui;
-const PAGES: [(&str, &str); 13] = [
+const PAGES: [(&str, &str); 12] = [
     ("Getting started", include_str!("../docs/OFFLINE_HELP.md")),
     (
         "Phone or tablet at the machine",
@@ -32,10 +32,6 @@ const PAGES: [(&str, &str); 13] = [
     (
         "Parametric editing",
         include_str!("../docs/M2_PARAMETRIC_DESIGN.md"),
-    ),
-    (
-        "Tool dispositions",
-        include_str!("../docs/M4_HIDDEN_TOOLS.md"),
     ),
 ];
 #[derive(Default)]

@@ -1,8 +1,10 @@
-# PDF cutting sheets - M4.2 candidate
+# PDF cutting sheets
 
 Use **File > Print PDF…**. Choose **Modern** or **Classic**, review the page count and notes, enter a filename (or use Browse), then choose **Create PDF**. A successful output enables **Open created PDF**; this explicit button asks Windows to use its associated PDF viewer. Nothing opens automatically. Printing to paper, printer choice and copies belong to that viewer.
 
 Both layouts generate US Letter pages, 612 x 792 points, with selectable text and vector diagrams. Modern places its summary at left and four projections in a 2 x 2 arrangement at right. Classic places three projections across the top and the fourth beneath them, beside the summary. Each diagram fits its own frame: **these are not actual-size cutting templates**. The projections show the committed stone, surviving rough boundaries, short tier labels, crown-view major gear labels and overall projected dimensions in millimeters.
+
+Turn on **Actual-size sizing chart (millimeters)** in the same window for exact physical crown and front outlines at 5, 6, 7, 8, 10, 12, 14 and 16 mm width on US Letter pages. Print at 100% (actual size) and check the 50 mm ruler. The chart neither scales nor modifies the design. Highly elongated shapes that cannot fit a page are rejected, and printer calibration remains your check.
 
 Enable **Abbreviate facet annotations** in the print panel to use **C4** for **Crown 4**, **P2** for **Pavilion 2**, and similarly numbered Crown/Pavilion tier names. The same labels appear inside the diagrams and in the cutting table. Full labels are the default; the choice lasts for the current app session and works with both layouts. Custom names, notes, section headings and native design names stay unchanged. Changing the option refreshes the sheet and clears any prior overwrite approval.
 
@@ -18,11 +20,11 @@ Relative filenames resolve beside GemCraft.exe; the destination is displayed bef
 
 PDF creation and cancellation leave native design bytes, native saved status/path, pending cuts, undo history, render settings and cameras unchanged. Output is bounded to 256 pages and 32 MiB; exceeding a limit reports an error instead of silently dropping text.
 
-## Text and parity limits
+## Text limits
 
 The offline Rust writer uses PDF standard Helvetica and Helvetica-Bold, WinAnsi encoding, and vector paths. No Python, PDF library installation, network connection or font download is needed at runtime. The standard fonts are not embedded. Western accented characters and common Windows-1252 symbols are supported. Unsupported characters become `?`, with explicit U+ character codes in the review and sheet notes; Unicode dashes normalize to ASCII hyphens. Native metadata retains its original text.
 
-The layouts use US Letter pages with explicit pagination and show the RI the design was optimized for. They are not pixel-identical reproductions: comments/footers flow after instructions, title typography differs, dimension labels show projected overall spans, and table/count formatting is simplified. Only short tier names are labeled inside visible facets; crowded or longer labels require future diagram work. Hidden-face labeling, source U dimension, source flagged-tier braces, gray index backgrounds, and specialized frosting/guide styling remain unresolved parity work. Unsupported characters are reported, not silently presented as supported Unicode.
+The layouts use US Letter pages with explicit pagination and show the RI the design was optimized for. They are not pixel-identical reproductions: comments/footers flow after instructions, title typography differs, dimension labels show projected overall spans, and table/count formatting is simplified. Only short tier names are labeled inside visible facets. Unsupported characters are reported, not silently presented as supported Unicode.
 
 ## Verification and review
 
@@ -30,4 +32,4 @@ The production controls are exercised with simulated input at 1264 x 680 and 512
 
 Ten production-generated PDFs cover both layouts for a finished design, rough cube, off-tooth import, mixed-angle asymmetric source geometry and long notes/headers. Independent pypdf strict parsing and pdfplumber checks verify Letter page boxes, character bounds, vector content, page counts, metadata/RI values and complete long notes. Poppler renders every page for visual inspection. Production GPU UI rendering is offscreen; it does not capture or control the desktop or establish native displayed FPS.
 
-Native PDF association, Browse behavior, printer output, driver margins and native DPI remain unverified. M4.2 is a candidate increment; previous milestone gaps and final user acceptance stay open. Review a real design in your PDF viewer before using it as a cutting worksheet.
+Native PDF association, Browse behavior, printer output, driver margins and native DPI remain unverified. Review a real design in your PDF viewer before using it as a cutting worksheet.

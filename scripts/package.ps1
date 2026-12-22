@@ -47,7 +47,7 @@ try {
     foreach ($name in @('DLIST.DBF','GASC0101.STO','README.md')) { Copy-Item -LiteralPath (Join-Path 'tests/fixtures/datavue' $name) -Destination $dataVueDir }
     $docsDir = Join-Path $packageDir 'docs'
     New-Item -ItemType Directory -Force -Path $docsDir | Out-Null
-    $guideNames = @('MATERIAL_PRESETS.md', 'M3_OPTICAL_PREVIEW.md', 'M4_EXPORTS.md', 'M4_PDF_PRINTING.md', 'M3_CUTTING_ASSISTANT.md', 'M3_SIZE_YIELD.md', 'M3_MANUAL_OPTIMIZER.md', 'M3_TILT_PERFORMANCE.md', 'M3_LIGHT_PATH_VIEWER.md', 'M4_OUTPUTS.md', 'M4_DATAVUE.md', 'M4_ASSETS.md', 'M4_HIDDEN_TOOLS.md', 'OFFLINE_HELP.md')
+    $guideNames = @('MATERIAL_PRESETS.md', 'M3_OPTICAL_PREVIEW.md', 'M4_EXPORTS.md', 'M4_PDF_PRINTING.md', 'M3_CUTTING_ASSISTANT.md', 'M3_SIZE_YIELD.md', 'M3_MANUAL_OPTIMIZER.md', 'M3_TILT_PERFORMANCE.md', 'M3_LIGHT_PATH_VIEWER.md', 'M4_OUTPUTS.md', 'M4_DATAVUE.md', 'M4_ASSETS.md', 'OFFLINE_HELP.md')
     $guideNames += 'AUTO_OPTIMIZER.md'
     $guideNames += 'DISPERSION_RENDERING.md'
     $guideNames += 'SHARED_MATERIAL.md'

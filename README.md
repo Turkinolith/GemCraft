@@ -95,7 +95,7 @@ Relative filenames resolve beside GemCraft.exe; the resolved destination is show
 
 These are snapshots of the **committed visible surface**, including remaining rough boundaries. Keep `.gemcraft` for relationships and editable history. Coordinates use millimeters and design axes. DXF declares millimeters; other consumers may require explicit unit selection. GemCraft's existing GEM/ASC import policy sets width to 10 mm, so reopen/import can require explicit size adjustment. GEM/ASC retain limited legacy text and scalar render RI, with names/notes flattened or truncated as reported. Mesh files omit material appearance and cutting instructions.
 
-ASC refuses off-tooth directions and negative signed horizontal-plane depths rather than altering the design. GEM and mesh formats remain available. Independent readers verify 19 synthetic outputs; native GemCad/Gem Cut Studio/CAD interoperability remains pending. [Definitions, losses and validation](docs/M4_EXPORTS.md).
+ASC refuses off-tooth directions and negative signed horizontal-plane depths rather than altering the design. GEM and mesh formats remain available. Independent readers verify 19 synthetic outputs. [Definitions, losses and validation](docs/M4_EXPORTS.md).
 
 ## PDF cutting sheets
 
@@ -317,7 +317,7 @@ An **x/cross** means a guide lies between physical teeth. It is a visual positio
 - Convex solids; up to 256 tiers, 360 facets per tier, two meets per tier, standard authoring gears up to 360, rough dimensions 0.1–1000 mm per axis, native files up to 8 MiB. Bounds are not performance guarantees; near-degenerate geometry can be rejected.
 - The example is synthetic, not an imported or reconstructed Gram Lone Star. Asymmetric patterns use explicit teeth; pattern-authoring refinements remain ahead.
 
-Read the offline guides: [images/animation](docs/M4_OUTPUTS.md), [DataVue](docs/M4_DATAVUE.md), [materials/light maps](docs/M4_ASSETS.md), [hidden tools](docs/M4_HIDDEN_TOOLS.md), and [first facets](docs/OFFLINE_HELP.md). The Help window embeds these instructions. Examples include a generated light map/profile and a clearly marked synthetic DataVue collection.
+Read the offline guides: [images/animation](docs/M4_OUTPUTS.md), [DataVue](docs/M4_DATAVUE.md), [materials/light maps](docs/M4_ASSETS.md) and [first facets](docs/OFFLINE_HELP.md). The Help window embeds these instructions. Examples include a generated light map/profile and a clearly marked synthetic DataVue collection.
 
 
 ## Build
@@ -336,7 +336,7 @@ Release packages, which never overwrite an earlier build (bump `BUILD` in `src/a
 - Linux `.deb` and tarball: `bash scripts/package-linux.sh`
 - macOS `.dmg`: `bash scripts/package-macos.sh` on a Mac
 
-The ZIP includes a static C runtime, dependency notices, design/lighting/synthetic-collection examples and the offline guides linked above. `--diagnostics` writes opt-in local geometry/UI/optics diagnostics in portable-data; those are not design files. Nothing is transmitted. Additional architecture, milestone evidence and parity tracking remain in the source workspace.
+The ZIP includes a static C runtime, dependency notices, design/lighting/synthetic-collection examples and the offline guides linked above. `--diagnostics` writes opt-in local geometry/UI/optics diagnostics in portable-data; those are not design files. Nothing is transmitted.
 
 ## License
 

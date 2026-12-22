@@ -2,7 +2,7 @@
 
 ## M2.1.5 — Shift-drag event precedence and release tail
 
-The depth slider uses explicit modifier transitions plus the live input state. Per-button/key snapshots cannot cancel authoritative fine mode. Each drag segment stores its sensitivity; mouse-up does not reinterpret a residual fine segment as a coarse delta when Shift was released first. Real motion after a modifier change continues at the requested sensitivity. A Fine active cue and opt-in modifier-only diagnostic expose detected state. Component failures and actual application regressions are documented in [Shift-drag regression](SHIFT_DRAG_REGRESSION.md). The full suite has 85 tests; exact user/native stream confirmation remains pending.
+The depth slider uses explicit modifier transitions plus the live input state. Per-button/key snapshots cannot cancel authoritative fine mode. Each drag segment stores its sensitivity; mouse-up does not reinterpret a residual fine segment as a coarse delta when Shift was released first. Real motion after a modifier change continues at the requested sensitivity. A Fine active cue and opt-in modifier-only diagnostic expose detected state.
 
 ## M2.1.4 — optional girdle seam diagnosis
 
@@ -46,7 +46,6 @@ Additional dependencies are pinned `rfd 0.17.2` for Windows-native file dialogs 
 
 Meet tolerance is **1e-7 model units = 0.0000005 mm**. Vertex plane determinants below 1e-10 are rejected. Core clipping retains its existing epsilon/closure checks. These are numerical solver thresholds, not physical machine-accuracy claims. Native integer tooth groups support asymmetry; source import dialects, unsupported source relationships and gear compatibility remain for M2.3.
 
-Current validation and native-interaction limitations: [M2 test report](M2_TEST_REPORT.md). Full M2 is not complete or accepted.
 
 ## Historical M1 architecture
 
@@ -74,7 +73,7 @@ The MSVC target uses `+crt-static`. Runtime graphics drivers and Windows system 
 ## Deliberate workflow changes
 
 - A live amber pending preview and explicit CUT separate proposed and committed geometry.
-- A modern toolbar exposes M1 actions directly; source menus with deferred actions are not empty placeholders.
+- A modern toolbar exposes the main actions directly.
 - Indices are u32 physical teeth in the authoritative domain, UI and derived guides. Equally spaced symmetry must divide the gear count. Table/culet cuts have no index direction.
 - Changing gears preserves existing tiers' original gear, integer indices and plane geometry. Pending orientation snaps to the nearest new tooth, with incompatible symmetry reset to 1; the dialog previews these changes.
 - Angles have 0.01° buttons with f64 internal calculations.

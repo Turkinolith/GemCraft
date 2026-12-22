@@ -2,7 +2,7 @@
 
 ## Open the offline library
 
-GemCraft's public builds don't include a design collection. The browser opens a catalog folder you already have. In GemCraft, choose **Tools > Design Library…** and select the folder containing `catalog.json`. You can also name that folder `DesignLibrary` and place it next to `GemCraft.exe` for automatic discovery. GemCraft remembers the folder you choose in `portable-data/preferences.json` and opens it by default until you choose another one. Keep `catalog.json`, `designs`, and `source` together. The source collection is stored separately from the portable application ZIP.
+GemCraft's public builds don't include a design collection. The browser opens a catalog folder you already have. In GemCraft, choose **Tools > Design Library…** and select the folder containing `catalog.json`. You can also name that folder `DesignLibrary` and place it next to `GemCraft.exe` for automatic discovery. GemCraft remembers the folder you choose in `portable-data/preferences.json` and opens it by default until you choose another one. Keep `catalog.json`, `designs`, and `source` together.
 
 ### Preview designs
 
@@ -26,9 +26,7 @@ Combine shapes with filters for design name, author last name, refractive index,
 
 **Clear filters** shows every design again. The list has a fixed, always-visible scroll bar. Turn on **Native designs only** to show records that can be opened. Select a result to open its native design or view a locally cached diagram or image. The source-page link is available when you're online.
 
-The catalog distinguishes imports, reconstructions, files needing review, and missing sources. An imported entry passed native validation. Its note records whether its diagram has been compared. Keep the supplied design intact by saving edits as a new file.
-
-Designs and references come from the [Gemology Project Faceting Designs index](https://www.gemologyproject.com/wiki/index.php?title=Faceting_Designs). Source pages and asset links are recorded in `inventory.json`, with cached files identified by their published checksums. Refer to the individual design page for attribution and usage terms.
+Keep a supplied design intact by saving edits as a new file.
 
 ## Start an independent MCP session
 
