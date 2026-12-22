@@ -1,6 +1,6 @@
-Current update (0.4.0-m4.9.0): Size / Yield uses the main Material strip SG; its separate material-density selector is replaced by a read-only summary. Change or override SG in the strip. Estimated dimensions stay fixed when SG changes; missing SG makes weight unavailable. See SHARED_MATERIAL.md. Historical independent/session SG behavior below describes earlier builds.
+# Size / Yield Calculator
 
-# M3.5 Size / Yield Calculator — 0.3.0-m3.5.0
+Size / Yield uses the main Material strip SG and shows it as a read-only summary. Change or override SG in the strip. Estimated dimensions stay fixed when SG changes; missing SG makes weight unavailable. See SHARED_MATERIAL.md. Historical independent/session SG behavior below describes earlier builds.
 
 Open **Tools > Size / Yield Calculator…**. It estimates a uniformly resized version of the committed shape and its weight. It never changes geometry, angles, teeth, stored relationships, pending cuts, cameras, undo history, optical material or refractive index. Uniformly resizing the actual design remains a separate File > Scale / transform operation. No automatic application or dismissal rollback is involved.
 
@@ -24,7 +24,7 @@ Bounding-box fill is volume/(length×width×height), invariant under uniform sca
 
 ## State and verification
 
-Size/SG estimates persist while reopening the same design in a session. A changed authoring snapshot refreshes baseline measurements and resets estimated size; SG is retained. Invalid source changes clear stale results. **Use design size** resets only estimated size; Close dismisses the calculator. No calculator state is serialized into native designs or portable preferences in this increment. The static Caedmon Irias / FacetLab workflow credit is retained without launching a browser.
+Size/SG estimates persist while reopening the same design in a session. A changed authoring snapshot refreshes baseline measurements and resets estimated size; SG is retained. Invalid source changes clear stale results. **Use design size** resets only estimated size; Close dismisses the calculator. No calculator state is serialized into native designs or portable preferences. The static Caedmon Irias / FacetLab workflow credit is retained without launching a browser.
 
 `size_yield.rs` owns measurements, ratios, density presets and invertible calculations. `size_yield_ui.rs` owns session state and numeric controls. Tests compare an analytical rectangular box and a real uniform document transform, cover every dimensional driver, cubic weight scaling, SG independence, zero/missing components, nonlevel girdles, invalid numbers and source refresh. Full-app simulated input tests operate the real controls at 1264×680 and 5120×1440 and verify byte-identical authoring, pending fields, cameras, render settings and unchanged undo state.
 

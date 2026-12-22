@@ -1,12 +1,12 @@
-# M3.3 — GPU Tilt Performance
+# Tilt Performance
 
-Candidate `0.3.0-m3.3.0` adds **Tools > Tilt Performance…**. Choose a range, angular step and sampling grid, then **Run analysis**. The GPU evaluates both X and Y sweeps. Curves arrive progressively; Cancel or closing the window stops further frames. Editing geometry, RI, interface limit or analysis inputs cancels the old job and clears stale results. This tool uses the committed design, including while a separate uncommitted cut is being previewed.
+Open **Tools > Tilt Performance…**. Choose a range, angular step and sampling grid, then **Run analysis**. The GPU evaluates both X and Y sweeps. Curves arrive progressively; Cancel or closing the window stops further frames. Editing geometry, RI, interface limit or analysis inputs cancels the old job and clears stale results. This tool uses the committed design, including while a separate uncommitted cut is being previewed.
 
-The preview cycles through the computed frames. Clear **Animate preview**, scrub Frame, or click a graph to inspect a point. ISO, Cosine, Window, Head shadow and Angle rings are diagnostic image choices. Changing the image mode requires a new run. Curve visibility and Table Values change the plot without recalculating. The X and Y plots each show signed tilt angles. Graph/image/GIF exports and high-resolution animation output remain M4 work; no placeholder export buttons are shown.
+The preview cycles through the computed frames. Clear **Animate preview**, scrub Frame, or click a graph to inspect a point. ISO, Cosine, Window, Head shadow and Angle rings are diagnostic image choices. Changing the image mode requires a new run. Curve visibility and Table Values change the plot without recalculating. The X and Y plots each show signed tilt angles. After a completed sweep, save the graph (PNG), data (CSV) or a tilt GIF; see IMAGES_AND_ANIMATION.md.
 
 ## Defined model
 
-Each pixel launches an orthographic camera ray into the same convex, ideal polished, homogeneous isotropic dielectric used by the image renderer. The shader reuses production intersection and exact Fresnel functions and follows the same Snell/TIR internal path. It sums all escaping lobe weights up to the configured interface limit. Analysis uses unit-white, nonabsorbing material to isolate cut and RI: the main stone color, selected studio light and its footprint are intentionally excluded. Main studio rendering is unchanged, including the M3.2 removal of uncontrolled white fill.
+Each pixel launches an orthographic camera ray into the same convex, ideal polished, homogeneous isotropic dielectric used by the image renderer. The shader reuses production intersection and exact Fresnel functions and follows the same Snell/TIR internal path. It sums all escaping lobe weights up to the configured interface limit. Analysis uses unit-white, nonabsorbing material to isolate cut and RI: the main stone color, selected studio light and its footprint are intentionally excluded. Main studio rendering is unchanged.
 
 Let `h` be the dot product between an escaping ray and the observer direction for this tilt. For an escape with power weight `w`:
 

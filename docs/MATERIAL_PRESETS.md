@@ -1,8 +1,8 @@
-Current update (0.4.0-m4.9.0): the main Material strip is the shared authority for optical properties and SG. See SHARED_MATERIAL.md.
+# Stone material and color
 
-Current update (0.4.0-m4.8.0): render presets now supply RI plus supported B–G dispersion defaults. See [DISPERSION_RENDERING.md](DISPERSION_RENDERING.md) for values, unknown entries, RGB-band approximations and profile compatibility. New sessions use representative corundum. The historical scalar-only limitations below are superseded for the optical renderer; the analysis tools remain D-line diagnostics.
+The main Material strip is the shared authority for optical properties and SG. See SHARED_MATERIAL.md.
 
-# Stone material and color — M3.1.2
+Render presets supply RI plus supported B–G dispersion defaults. See [DISPERSION_RENDERING.md](DISPERSION_RENDERING.md) for values, unknown entries, RGB-band approximations and profile compatibility. New sessions use representative corundum. The historical scalar-only limitations below are superseded for the optical renderer; the analysis tools remain D-line diagnostics.
 
 Material selection supplies a representative scalar refractive index. Editing the RI switches to Custom RI. Material selection preserves stone color and lighting. No network access is required: the preset table is compiled into the app.
 
@@ -38,8 +38,8 @@ The same 23-entry catalog is available in Render settings and Manual Optimizer. 
 
 Stone color is stored in sRGB. Convert each channel to linear transmission T and derive absorption coefficient `-ln(max(T, 1e-6)) / 10 mm`. This fixed convention gives a stable reference across designs while preserving Beer–Lambert dependence on actual path length. White gives zero absorption; black uses finite, strong absorption. Surface reflections remain Fresnel reflections of the light. The swatch therefore does not paint every facet the same color. No measured absorption spectra or pleochroism are claimed.
 
-The studio source has a fixed 18-degree angular radius, fixed display multiplier/tone mapping. Only azimuth, elevation, color and intensity are user controls. Quality/sample/path-limit controls remain separate from lighting. Appearance and material choice remain session-only in this increment.
+The studio source has a fixed 18-degree angular radius, fixed display multiplier/tone mapping. Only azimuth, elevation, color and intensity are user controls. Quality/sample/path-limit controls remain separate from lighting.
 
-The settings gear is drawn as vector geometry below the lower-left preview, with a Render settings tooltip. As of M3.1.3, this single control remains available while expanded; the duplicate expanded-view footer is removed. Expand/Return remain above the render.
+The settings gear is drawn as vector geometry below the lower-left preview, with a Render settings tooltip. This single control remains available while expanded. Expand/Return remain above the render.
 
-M3.2 removes the uncontrolled white hemisphere and constant backplate floor. The source and its projected inspection footprint supply illumination; zero intensity is black and reflected highlights follow the source color.
+There is no uncontrolled white hemisphere or constant backplate floor. The source and its projected inspection footprint supply illumination; zero intensity is black and reflected highlights follow the source color.

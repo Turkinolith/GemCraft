@@ -1,4 +1,4 @@
-# M3.2 — Light Path Viewer
+# Light Path Viewer
 
 Open **Tools > Light Path Viewer…**.
 

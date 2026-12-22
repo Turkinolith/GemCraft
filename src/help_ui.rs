@@ -1,5 +1,5 @@
 use eframe::egui;
-const PAGES: [(&str, &str); 12] = [
+const PAGES: [(&str, &str); 11] = [
     ("Getting started", include_str!("../docs/OFFLINE_HELP.md")),
     (
         "Phone or tablet at the machine",
@@ -17,22 +17,18 @@ const PAGES: [(&str, &str); 12] = [
     ),
     (
         "Images and animation",
-        include_str!("../docs/M4_OUTPUTS.md"),
+        include_str!("../docs/IMAGES_AND_ANIMATION.md"),
     ),
-    ("DataVue collections", include_str!("../docs/M4_DATAVUE.md")),
+    ("DataVue collections", include_str!("../docs/DATAVUE.md")),
     (
         "Materials and lighting",
-        include_str!("../docs/M4_ASSETS.md"),
+        include_str!("../docs/MATERIAL_AND_LIGHTING_LIBRARIES.md"),
     ),
     (
         "Printing and sizing",
-        include_str!("../docs/M4_PDF_PRINTING.md"),
+        include_str!("../docs/PDF_PRINTING.md"),
     ),
-    ("Exports", include_str!("../docs/M4_EXPORTS.md")),
-    (
-        "Parametric editing",
-        include_str!("../docs/M2_PARAMETRIC_DESIGN.md"),
-    ),
+    ("Exports", include_str!("../docs/EXPORTS.md")),
 ];
 #[derive(Default)]
 pub struct Help {

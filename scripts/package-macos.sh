@@ -50,11 +50,11 @@ for f in "Meetpoint Demo.gemcraft" "Manual Square.gemcraft" "Girdle Phase Mismat
 done
 cp tests/fixtures/interchange/off_tooth.asc "$resources/Examples/Off-tooth Gear Review.asc"
 for f in DLIST.DBF GASC0101.STO README.md; do cp "tests/fixtures/datavue/$f" "$resources/Examples/DataVue Synthetic/"; done
-for f in MATERIAL_PRESETS.md M3_OPTICAL_PREVIEW.md M4_EXPORTS.md M4_PDF_PRINTING.md M3_CUTTING_ASSISTANT.md \
-         M3_SIZE_YIELD.md M3_MANUAL_OPTIMIZER.md M3_TILT_PERFORMANCE.md M3_LIGHT_PATH_VIEWER.md M4_OUTPUTS.md \
-         M4_DATAVUE.md M4_ASSETS.md OFFLINE_HELP.md \
+for f in MATERIAL_PRESETS.md OPTICAL_PREVIEW.md EXPORTS.md PDF_PRINTING.md CUTTING_ASSISTANT.md \
+         SIZE_YIELD.md MANUAL_OPTIMIZER.md TILT_PERFORMANCE.md LIGHT_PATH_VIEWER.md IMAGES_AND_ANIMATION.md \
+         DATAVUE.md MATERIAL_AND_LIGHTING_LIBRARIES.md OFFLINE_HELP.md \
          AUTO_OPTIMIZER.md DISPERSION_RENDERING.md SHARED_MATERIAL.md UI_TERMS.md \
-         M5_PROPORTION_EDITING.md DESIGN_LIBRARY_AND_MCP.md RELEASE_SECURITY.md BENCH_COMPANION.md INSTALLING.md; do
+         PROPORTION_EDITING.md DESIGN_LIBRARY_AND_MCP.md RELEASE_SECURITY.md BENCH_COMPANION.md INSTALLING.md; do
     cp "docs/$f" "$resources/docs/"
 done
 cp README.md LICENSE.md "$resources/"

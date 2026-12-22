@@ -1,4 +1,4 @@
-# M3.6 Cutting Assistant — 0.3.0-m3.6.0
+# Cutting Assistant
 
 Tools > Cutting Assistant plays the saved instruction sequence using the committed design's fixed cut planes. It is independent of pending cuts and the main editing/render cameras. Its shaded proof view supports drag orbit, wheel zoom and double-click reset. The active placement is amber when visible. Completing a tier highlights its visible surviving facets. Begin/End have no active header or highlighted row. No dop or machine model is drawn, consistent with the gemstone-only scope.
 
@@ -16,7 +16,7 @@ The source establishes Begin, a current facet, a completed current tier, and an 
 | Click row | Complete that tier and all preceding instruction rows. |
 | End | Apply all saved placements, show the finished stone, clear the active header/row. |
 
-Backward buttons are disabled at Begin, forward buttons at End, and all transport buttons for an empty design. Empty valid rough remains viewable. Invalid construction tiers block playback with an explanation. Up to 4096 authored placements are supported in this increment. Horizontal table/culet planes count as a single placement and show **Any index**, without pretending to require a gear tooth. Integer teeth honor the document's reversed instruction-numbering preference. Imported arbitrary directions remain exact and show **Source azimuth** in degrees; no physical fractional tooth is introduced. Angles are derived from actual plane normals and honor the angle-display preference. Completed tiers with differing source angles show Mixed source angles.
+Backward buttons are disabled at Begin, forward buttons at End, and all transport buttons for an empty design. Empty valid rough remains viewable. Invalid construction tiers block playback with an explanation. Up to 4096 authored placements are supported. Horizontal table/culet planes count as a single placement and show **Any index**, without pretending to require a gear tooth. Integer teeth honor the document's reversed instruction-numbering preference. Imported arbitrary directions remain exact and show **Source azimuth** in degrees; no physical fractional tooth is introduced. Angles are derived from actual plane normals and honor the angle-display preference. Completed tiers with differing source angles show Mixed source angles.
 
 ## Geometry and sequence warnings
 
@@ -28,7 +28,7 @@ The existing instruction validator reports required construction stages that hav
 
 Drag a row's **Drag** handle onto the upper/lower half of another row to insert before/after it. A visible line marks the insertion side. This changes saved instruction order immediately in one undo step and marks the document dirty; construction order, facets, geometry and relationships remain unchanged. The pending cut is preserved by the reorder action. Native Save retains the new order. Close does not roll it back. Undo/Redo uses the workspace's existing history behavior, including its normal pending-preview reset when invoked through the main UI.
 
-Reordering is blocked during active tier edits and meetpoint picks. The drag payload records its source authoring snapshot; changed source data rejects stale drops. Drops onto the same position create no undo entry. Changes to committed authoring or instruction order discard cached playback and return to Begin, retaining the separate viewing camera. Closing/reopening the same source retains session playback. Progress, camera and caches are not serialized. Scroll long lists before choosing distant targets; drag-edge autoscrolling is not provided in this increment.
+Reordering is blocked during active tier edits and meetpoint picks. The drag payload records its source authoring snapshot; changed source data rejects stale drops. Drops onto the same position create no undo entry. Changes to committed authoring or instruction order discard cached playback and return to Begin, retaining the separate viewing camera. Closing/reopening the same source retains session playback. Progress, camera and caches are not serialized. Scroll long lists before choosing distant targets; drag-edge autoscrolling is not provided.
 
 ## Implementation and verification
 

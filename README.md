@@ -18,7 +18,7 @@ The main **Material** strip spells out Refractive index, Dispersion and Specific
 
 **Optimize for…** now opens in a separate movable, resizable/maximizable Windows window, with a dock-back option. The larger preview has its own background, stone color and light-angle controls for visual inspection. These do not change scores or the saved material. Angle/depth changes remain visible beside the preview and use readable **to** labels.
 
-The **wireframe light source** in detailed/optimizer renders now appears only in the background as you rotate the view. It sits farther away and is clipped clear of the gem's silhouette; the orbit circle and beam arrow are removed. Only exposed parts accept lamp drags, keeping hidden areas available for camera orbit. Drag the lamp to change light angles, or Shift-drag for fine movement. Azimuth/elevation controls remain available while hidden. **Render settings > Light guide** and the optimizer checkbox enable/disable it. Optimizer changes stay local and keep scores unchanged; exports exclude the overlay. See [the optical preview guide](docs/M3_OPTICAL_PREVIEW.md).
+The **wireframe light source** in detailed/optimizer renders now appears only in the background as you rotate the view. It sits farther away and is clipped clear of the gem's silhouette; the orbit circle and beam arrow are removed. Only exposed parts accept lamp drags, keeping hidden areas available for camera orbit. Drag the lamp to change light angles, or Shift-drag for fine movement. Azimuth/elevation controls remain available while hidden. **Render settings > Light guide** and the optimizer checkbox enable/disable it. Optimizer changes stay local and keep scores unchanged; exports exclude the overlay. See [the optical preview guide](docs/OPTICAL_PREVIEW.md).
 
 If the girdle prevents optimization, both optimizers now show measured rim height variation and the affected tiers. **Find compatible edits…** tests angle-preserving integer index/depth preparations. **Review proposed tier edit…** opens a verified candidate in the usual editor; only **APPLY TIER EDIT** commits it. Intentional nonlevel cuts remain valid, and the search never silently repairs them.
 
@@ -35,7 +35,7 @@ No account or network connection is required, only a graphics driver. See [insta
 - **Windows installer:** run `GemCraft-1.0.3-x64.msi`. It adds GemCraft to the Start menu and desktop, opens `.gemcraft` designs on double-click, and appears in Add or Remove Programs.
 - **Windows portable:** extract `GemCraft-1.0.3-win64.zip` into a writable folder and open **GemCraft.exe**.
 - **Linux:** install `gemcraft_1.0.3_amd64.deb` (Ubuntu 22.04 or later, Debian 12), or extract `GemCraft-1.0.3-linux-x86_64.tar.gz` and run `gemcraft`.
-- **macOS 11 or later:** open `GemCraft-1.0.3-macos.dmg` and drag GemCraft to Applications. The app is not notarized, so the first time, right-click it and choose **Open**. M5.1 passes extracted-package startup and scoped native proportion editing, saving, reopening and undo checks, plus simulated input and offscreen GPU UI checks. Native displayed FPS and broader DPI/input verification remain open. Historical PDF and format evidence retains its original build and scope.
+- **macOS 11 or later:** open `GemCraft-1.0.3-macos.dmg` and drag GemCraft to Applications. The app is not notarized, so the first time, right-click it and choose **Open**.
 
 The portable ZIP and tarball ship a `portable-data` folder beside the program; while it exists, it holds recovery, preferences, recent-file paths and optional clean-session data, and outputs default to the program folder. Installed copies keep this data in your user profile instead (`%APPDATA%\GemCraft`, `~/Library/Application Support/GemCraft` or `~/.local/share/gemcraft`) and default outputs to `Documents/GemCraft`. If the data folder cannot be written, the app indicates session-only mode; File > Save can still write to a folder you choose. `GEMCRAFT_DATA_DIR` explicitly selects another data folder. One window owns recovery for each portable folder; additional windows show a warning and can still use native Save. Separate extracted folders provide independent recovery sessions.
 
@@ -81,9 +81,9 @@ Together, at Fine quality, a 128-interface limit and 12 wavelengths, a 1,001-fac
 
 **Graphics processor.** Render settings lists every graphics processor. **System default** uses the one Windows uses by default. Choosing another runs GemCraft, its interface and its render, on that processor from the next start. The line below shows the processor in use and the accelerations it provides; everything it supports is enabled automatically.
 
-The renderer supports wavelength-dependent dispersion and a fixed frost finish. Birefringence and inclusions remain outside the current optical model. The RTX 5090 hardware test checks analytical slab energy, noise reduction against the previous shader, completed-image retention and full 720p/5120×1440 images. Native displayed FPS remains open. See [optical model and validation](docs/M3_OPTICAL_PREVIEW.md) and [dispersion](docs/DISPERSION_RENDERING.md).
+The renderer supports wavelength-dependent dispersion and a fixed frost finish. Birefringence and inclusions remain outside the current optical model. GPU tests check analytical slab energy, completed-image retention and full 720p and 5120×1440 images. See [optical model and validation](docs/OPTICAL_PREVIEW.md) and [dispersion](docs/DISPERSION_RENDERING.md).
 
-M3.2 removes the independent white hemisphere fill that could look like a persistent gray patch on nearly head-on facets. Illumination and the inspection footprint now follow the selected light color/intensity; zero intensity is black. Real surface reflections retain the light color, which can differ from the stone color. Some views will be darker than in M3.1.5.
+There is no independent white hemisphere fill, so nearly head-on facets do not show a persistent gray patch. Illumination and the inspection footprint now follow the selected light color/intensity; zero intensity is black. Real surface reflections retain the light color, which can differ from the stone color.
 
 ## Export
 
@@ -95,7 +95,7 @@ Relative filenames resolve beside GemCraft.exe; the resolved destination is show
 
 These are snapshots of the **committed visible surface**, including remaining rough boundaries. Keep `.gemcraft` for relationships and editable history. Coordinates use millimeters and design axes. DXF declares millimeters; other consumers may require explicit unit selection. GemCraft's existing GEM/ASC import policy sets width to 10 mm, so reopen/import can require explicit size adjustment. GEM/ASC retain limited legacy text and scalar render RI, with names/notes flattened or truncated as reported. Mesh files omit material appearance and cutting instructions.
 
-ASC refuses off-tooth directions and negative signed horizontal-plane depths rather than altering the design. GEM and mesh formats remain available. Independent readers verify 19 synthetic outputs. [Definitions, losses and validation](docs/M4_EXPORTS.md).
+ASC refuses off-tooth directions and negative signed horizontal-plane depths rather than altering the design. GEM and mesh formats remain available. Independent readers verify 19 synthetic outputs. [Definitions, losses and validation](docs/EXPORTS.md).
 
 ## PDF cutting sheets
 
@@ -103,7 +103,7 @@ ASC refuses off-tooth directions and negative signed horizontal-plane depths rat
 
 Use **File > Print PDF…**, select **Modern** or **Classic**, enter a filename or Browse, then choose **Create PDF**. **Open created PDF** explicitly opens the result in your Windows PDF viewer for review or printing. The default layout is saved in Preferences. Pages are US Letter with four vector diagrams, ratios, metadata, integer indices (or explicit imported azimuths), cutting notes, comments and continuation pages. Diagrams are not actual-size templates. Existing files require replacement approval and retain a .pdf.bak backup.
 
-Modern prints an authored RI suitability range when provided; Classic prints the active render RI. Unavailable measurements and unsupported text characters are reported. Native design, pending cut and undo history remain unchanged. [Layout, text support and validation](docs/M4_PDF_PRINTING.md).
+Modern prints an authored RI suitability range when provided; Classic prints the active render RI. Unavailable measurements and unsupported text characters are reported. Native design, pending cut and undo history remain unchanged. [Layout, text support and validation](docs/PDF_PRINTING.md).
 
 Enable **Abbreviate facet annotations** in the print panel for **Crown 4 → C4**, **Pavilion 2 → P2**, and similar numbered tiers. It applies to both diagram labels and cutting rows. Full labels remain available; custom names and notes are preserved. This choice lasts for the current app session.
 
@@ -117,7 +117,7 @@ Each step has a callout such as **Facet 18 (G2, index 87)** and **cut to meetpoi
 
 **Phone / tablet…** shows the Cutting Assistant on a phone or tablet beside your faceting machine, over your Wi-Fi. Scan the QR code and the device shows each callout, the angle and index in large type, and the stone with numbered facets. It stays in step with the PC, keeps working if the Wi-Fi drops, and can only step through playback, never change the design. See [Phone or tablet at the machine](docs/BENCH_COMPANION.md).
 
-Playback leaves the design and pending cut unchanged. **Drag** handles reorder the saved instruction sequence immediately, in one undo step. The upper/lower half of a target row inserts before/after it. Construction order and meetpoint relationships remain unchanged. Sequence warnings identify missing meet stages/features or tiers that remove no material; playback does not silently repair them. Close retains saved reordering. Source directions stay exact and use azimuth labels rather than fractional machine teeth. [Transport rules and limits](docs/M3_CUTTING_ASSISTANT.md).
+Playback leaves the design and pending cut unchanged. **Drag** handles reorder the saved instruction sequence immediately, in one undo step. The upper/lower half of a target row inserts before/after it. Construction order and meetpoint relationships remain unchanged. Sequence warnings identify missing meet stages/features or tiers that remove no material; playback does not silently repair them. Close retains saved reordering. Source directions stay exact and use azimuth labels rather than fractional machine teeth. [Transport rules and limits](docs/CUTTING_ASSISTANT.md).
 
 ## Size / Yield Calculator
 
@@ -125,7 +125,7 @@ Playback leaves the design and pending cut unchanged. **Drag** handles reorder t
 
 Open **Tools > Size / Yield Calculator…**. Edit length, width, total height, available crown/pavilion/girdle heights, or carat weight to calculate a uniformly resized version of the current shape. Choose a **Material SG** preset or type a custom specific gravity; changing SG changes weight while keeping dimensions fixed. SG is independent of the optical material/RI. **Use design size** restores actual dimensions and retains SG.
 
-The calculator leaves the design, pending cut and undo history unchanged. To resize actual geometry, use **File > Scale / transform…** separately. Width/length are X/Y spans in design coordinates. Girdle defaults to **%W**, a fixed proportion; choose **mm** to use its thickness as a size driver. Component heights need level girdle rims. Overall dimensions/volume/mass still work on nonlevel girdles; missing measurements are labeled unavailable. U/W remains unavailable because its source definition is unresolved. Session estimates are retained on reopen; changing the document resets them to its actual size. [Definitions and limits](docs/M3_SIZE_YIELD.md).
+The calculator leaves the design, pending cut and undo history unchanged. To resize actual geometry, use **File > Scale / transform…** separately. Width/length are X/Y spans in design coordinates. Girdle defaults to **%W**, a fixed proportion; choose **mm** to use its thickness as a size driver. Component heights need level girdle rims. Overall dimensions/volume/mass still work on nonlevel girdles; missing measurements are labeled unavailable. U/W remains unavailable because its source definition is unresolved. Session estimates are retained on reopen; changing the document resets them to its actual size. [Definitions and limits](docs/SIZE_YIELD.md).
 
 ## Manual Optimizer
 
@@ -135,7 +135,7 @@ Open **Examples/Round Brilliant Highlite.gemcraft**, then **Tools > Manual Optim
 
 Use the horizontal **Pavilion range** bar below the grid and vertical **Crown range** bar at its right. Drag either handle to change an endpoint, or drag the filled band to move the whole range. Limits are 50–200%, with a minimum 1% span and 0.1% steps. Choose a gem preset beside **Local RI**, or edit RI directly to use **Custom RI**; the shared 23-entry catalog is also available in Render settings. Change ranges, divisions (3–12), local RI or lighting, then choose **Generate grid**. Drag across two or more cells to narrow ranges. **Apply candidate** commits geometry in one undo step and resets the pending cut; **Cancel** leaves the design unchanged. Local RI/lighting never replace main render settings or Material SG.
 
-This first pass requires a finished design with a continuous vertical girdle and level upper/lower rims. It preserves the outline, girdle thickness, original rough dimensions, integer teeth and exact transferable meet relationships. Candidates that exceed the rough, lose facets, or cannot retain relationships are marked invalid. Unsupported girdles are explained rather than approximated. [Geometry and limits](docs/M3_MANUAL_OPTIMIZER.md).
+This first pass requires a finished design with a continuous vertical girdle and level upper/lower rims. It preserves the outline, girdle thickness, original rough dimensions, integer teeth and exact transferable meet relationships. Candidates that exceed the rough, lose facets, or cannot retain relationships are marked invalid. Unsupported girdles are explained rather than approximated. [Geometry and limits](docs/MANUAL_OPTIMIZER.md).
 
 ## Tilt Performance
 
@@ -143,7 +143,7 @@ This first pass requires a finished design with a continuous vertical girdle and
 
 Open **Tools > Tilt Performance…** and choose **Run analysis**. The GPU computes ISO, cosine, windowing and observer-shadow curves over X/Y tilts. Toggle curves and **Table Values**, scrub the cached preview, or click a graph point. The diagnostic image can show ISO, Cosine, Window, Head shadow or Angle rings. Cancel stops the sweep; relevant input changes discard stale results.
 
-This tool uses explicitly labeled unit-white, nonabsorbing diagnostics and the current RI/interface limit. It preserves the studio light, stone color and design. Curves are normalized return/loss fractions, not a quality grade. Analysis state is session-only; graph/animation exports follow in M4. [Model and limits](docs/M3_TILT_PERFORMANCE.md).
+This tool uses explicitly labeled unit-white, nonabsorbing diagnostics and the current RI/interface limit. It preserves the studio light, stone color and design. Curves are normalized return/loss fractions, not a quality grade. Analysis state is session-only; save graphs, CSV data or a tilt GIF from the window after a sweep. [Model and limits](docs/TILT_PERFORMANCE.md).
 
 ## Light Path Viewer
 
@@ -151,7 +151,7 @@ This tool uses explicitly labeled unit-white, nonabsorbing diagnostics and the c
 
 Open **Tools > Light Path Viewer…**. Choose **Fire Ray**, then click the stone, or **Ctrl-click** directly. Drag to orbit, scroll to zoom, and use Top/Front/Side or double-click for Top. Select a ray and interaction to inspect its facet, incidence, Fresnel reflection/transmission and TIR. **Show transmission angle** draws the critical-angle cone at the selected internal interaction. The viewer follows the RI and path limit in Render settings. **Clear Rays** or **Ctrl-D** clears the list.
 
-Blue rays come from the observer; amber continues internally; teal escapes. Reverse the arrows to follow illumination toward the eye. Power budgets show escaped, absorbed and unresolved RGB fractions rather than a quality score. Geometry changes clear stale rays; material changes retrace them. Rays/camera remain session-only and do not modify the design. [Model, workflow and limits](docs/M3_LIGHT_PATH_VIEWER.md).
+Blue rays come from the observer; amber continues internally; teal escapes. Reverse the arrows to follow illumination toward the eye. Power budgets show escaped, absorbed and unresolved RGB fractions rather than a quality score. Geometry changes clear stale rays; material changes retrace them. Rays/camera remain session-only and do not modify the design. [Model, workflow and limits](docs/LIGHT_PATH_VIEWER.md).
 
 ## Cutting-plane preview
 
@@ -238,7 +238,7 @@ Standard source layouts are covered by the reference fixtures; unknown/malformed
 
 Use **File > Scale / transform** outside a tier edit. These operations work on committed geometry; applying clears the pending cut. Choose an operation and **Build preview**. Inspect the labeled viewport and per-tier angle, index and depth changes, then **Apply transform** or **Cancel**. Apply is one undo step. Details scroll while Apply/Cancel remain visible at the baseline window.
 
-The **Edit** menu also provides **Resize girdle…** and **Crown / pavilion tangent ratios…** with live shaded/detailed drafts, independent side controls and fine sliders. These preserve the outline, teeth, relationships and original rough when an exact map is possible; unsupported cases explain why and leave the design unchanged. See [proportion editing](docs/M5_PROPORTION_EDITING.md).
+The **Edit** menu also provides **Resize girdle…** and **Crown / pavilion tangent ratios…** with live shaded/detailed drafts, independent side controls and fine sliders. These preserve the outline, teeth, relationships and original rough when an exact map is possible; unsupported cases explain why and leave the design unchanged. See [proportion editing](docs/PROPORTION_EDITING.md).
 
 - **Uniform size** scales physical rough dimensions, depths and absolute edge distances together. Angles, teeth and edge percentages stay fixed.
 - **Axis proportions** scales X/Y/Z independently and recalculates geometric cutting angles. A group needing different angles or depths becomes independent tiers with stable facet identities. Existing links and captured parent stages must transfer to the resulting tiers. Exact mode rejects directions between teeth.
@@ -274,7 +274,7 @@ The left panel has **Construction** and **Instructions** views. Select a tier an
 
 ![The File menu](docs/images/file-menu.png)
 
-**File > Save / Save as** writes versioned `.gemcraft` JSON containing dimensions, integer teeth, identities and relationships. Opening regenerates geometry. M5.4 reads versions 1–6. Frosted designs save as **version 6**. Designs using Hide or Preform alone use version 5. Other designs use version 4 with per-design material. Use Save as to keep supplied examples or older copies intact. Saves use atomic Windows replacement and keep the previous contents in a **`.gemcraft.bak`** file when overwriting.
+**File > Save / Save as** writes versioned `.gemcraft` JSON containing dimensions, integer teeth, identities and relationships. Opening regenerates geometry. GemCraft reads versions 1–6. Frosted designs save as **version 6**. Designs using Hide or Preform alone use version 5. Other designs use version 4 with per-design material. Use Save as to keep supplied examples or older copies intact. Saves use atomic Windows replacement and keep the previous contents in a **`.gemcraft.bak`** file when overwriting.
 
 An asterisk marks unsaved changes. New/Open/Close offers Save, Discard or Cancel for the committed design. Pending previews are not saved until CUT/APPLY. Recovery snapshots changed committed designs every 30 seconds; **File > Write recovery now** forces a snapshot. A later launch offers an unsaved recovered copy without overwriting the original design. Recovery errors appear in File. Recovery is crash protection, not a replacement for Save. The optional clean-session setting restores the last saved baseline after a normal close, never discarded edits or an old undo stack. Crash recovery takes priority. Another window cannot restore or overwrite the owner's session. If the original saved file changed or disappeared, restoration opens an unsaved copy and explains why.
 
@@ -317,7 +317,7 @@ An **x/cross** means a guide lies between physical teeth. It is a visual positio
 - Convex solids; up to 256 tiers, 360 facets per tier, two meets per tier, standard authoring gears up to 360, rough dimensions 0.1–1000 mm per axis, native files up to 8 MiB. Bounds are not performance guarantees; near-degenerate geometry can be rejected.
 - The example is synthetic, not an imported or reconstructed Gram Lone Star. Asymmetric patterns use explicit teeth; pattern-authoring refinements remain ahead.
 
-Read the offline guides: [images/animation](docs/M4_OUTPUTS.md), [DataVue](docs/M4_DATAVUE.md), [materials/light maps](docs/M4_ASSETS.md) and [first facets](docs/OFFLINE_HELP.md). The Help window embeds these instructions. Examples include a generated light map/profile and a clearly marked synthetic DataVue collection.
+Read the offline guides: [images/animation](docs/IMAGES_AND_ANIMATION.md), [DataVue](docs/DATAVUE.md), [materials/light maps](docs/MATERIAL_AND_LIGHTING_LIBRARIES.md) and [first facets](docs/OFFLINE_HELP.md). The Help window embeds these instructions. Examples include a generated light map/profile and a clearly marked synthetic DataVue collection.
 
 
 ## Build

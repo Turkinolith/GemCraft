@@ -1,8 +1,8 @@
-Current shared-material update (0.4.0-m4.9.0): named profiles can retain custom SG. Legacy XML density remains metadata; physical density is sourced by material name or entered explicitly. See SHARED_MATERIAL.md.
-
-Current update (0.4.0-m4.8.0): material profiles now store B–G dispersion. XML dispersion is used as a B–G approximation; zeros remain zero. Old JSON defaults to zero. Clarity/density remain metadata. See DISPERSION_RENDERING.md.
-
 # Materials and lighting libraries
+
+Named material profiles can retain custom SG. Legacy XML density remains metadata; physical density is sourced by material name or entered explicitly. See SHARED_MATERIAL.md.
+
+Material profiles store B–G dispersion. XML dispersion is used as a B–G approximation; zeros remain zero. Old JSON defaults to zero. Clarity/density remain metadata. See DISPERSION_RENDERING.md.
 
 Open **Library…** in the main Material strip for saved materials, or **Saved lighting…** in Render settings for saved lighting profiles and light maps. The library starts empty: the main Material strip holds the sourced catalog presets, and the library keeps the materials you name and save. **Apply material** updates the shared material identity, RI, dispersion, stone color and sourced/custom SG. Legacy dispersion is used as a B–G approximation. Legacy density and clarity remain metadata; physical SG comes from the sourced catalog or an explicit saved SG.
 

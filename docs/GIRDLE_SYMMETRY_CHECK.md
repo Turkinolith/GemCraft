@@ -1,4 +1,4 @@
-# On-demand girdle seam checker — 0.2.0-m2.1.4
+# On-demand girdle seam checker
 
 User request, 5 November 2026: identify repeating uneven girdle meets, suggest a repair, and leave intentional asymmetry/chirality alone unless the user explicitly asks. The user confirmed that the first version must preserve angles and try integer index shifts/depth changes, with every repair reviewed before applying.
 
@@ -28,4 +28,4 @@ An eightfold check measures approximately 0.120870 mm sampled seam deviation. It
 
 ## Validation
 
-Eight domain tests cover the phase repair, depth-only repair, already-symmetric/no-op result, intentional fourfold retention, asymmetric crown isolation, preserved meets, cancellation/incompatible input and undo/pending-cut separation. Three application tests exercise Run → Preview → Apply by actual egui pointer input, stale-result rejection and the distinction between checked committed geometry and an excluded pending cut. All 79 suite tests pass; Clippy is clean. Build-specific native and packaging evidence is recorded in the M2 test report.
+Eight domain tests cover the phase repair, depth-only repair, already-symmetric/no-op result, intentional fourfold retention, asymmetric crown isolation, preserved meets, cancellation/incompatible input and undo/pending-cut separation. Three application tests exercise Run → Preview → Apply by actual egui pointer input, stale-result rejection and the distinction between checked committed geometry and an excluded pending cut.

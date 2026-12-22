@@ -1,4 +1,4 @@
-# M4.1 Surface exports — 0.4.0-m4.1.0
+# Surface exports
 
 File > Export opens a separate review panel, with the five source formats in their documented order: GemCad GEM, GemCad ASCII, OBJ, STL and Autodesk DXF. Initial selection is OBJ; the source default was unspecified. Format selection and loss information are visible before choosing a file. Browse uses a native Save dialog filtered to the chosen format; the in-app filename field can be used directly. This replaces the source native dialog's five-choice type list with an explicit pre-export review.
 

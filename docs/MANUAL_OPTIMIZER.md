@@ -1,6 +1,6 @@
-Current shared-material update: 0.4.0-m4.10.0. See SHARED_MATERIAL.md. Optimizer preparation guidance and reviewed index/depth suggestions: 0.4.0-m4.11.0; see AUTO_OPTIMIZER.md, "When the girdle prevents optimization."
+# Manual Optimizer
 
-# M3.4 Manual Optimizer — 0.3.0-m3.4.0
+Material is shared with the main interface; see SHARED_MATERIAL.md. When the girdle prevents optimization, see AUTO_OPTIMIZER.md.
 
 The optimizer compares explicitly selected pavilion/crown tangent ratios. It changes angles and depths together, independently of uniform size scaling. It does not infer a preferred shape or assign an optical quality score.
 
@@ -14,9 +14,9 @@ RI, dispersion and stone color follow the main Material strip. Studio lighting i
 
 Material presets, custom RI/B–G/color and sourced/custom SG now live in the main Material strip. The optimizer has no independent material/RI override. Size/Yield uses the same material density. Geometry application preserves the shared material.
 
-M4.2.2 follow-up verification covers real range-handle/band drags, crossing protection, preset selection and custom RI edits at 1264×680 and 5120×1440 with simulated widget input. Offscreen GPU captures include complete 25-cell production grids at both sizes. No desktop control or native FPS claim is involved.
+Verification covers real range-handle/band drags, crossing protection, preset selection and custom RI edits at 1264×680 and 5120×1440 with simulated widget input. Offscreen GPU captures include complete 25-cell production grids at both sizes. No desktop control or native FPS claim is involved.
 
-The graph copies the standalone Tilt Performance range, sampling, selected metrics and table-only preference on open. It runs for the chosen candidate with shared RI; studio color/intensity are excluded. The copied preferences are fixed for that optimizer session. Change them in Tilt Performance and reopen the optimizer to inherit new preferences. Graphs are cached session-only; outputs remain M4.
+The graph copies the standalone Tilt Performance range, sampling, selected metrics and table-only preference on open. It runs for the chosen candidate with shared RI; studio color/intensity are excluded. The copied preferences are fixed for that optimizer session. Change them in Tilt Performance and reopen the optimizer to inherit new preferences. Graphs are cached session-only.
 
 **Apply candidate** commits only the chosen geometry, in one undo step, and resets the pending cut. It preserves main render settings and cameras. Apply is disabled for the unchanged 100%/100% candidate, invalid/stale candidates and active tier edits/meet picks. Cancel/close leave authoring and pending cuts unchanged. Changes to source authoring or optimizer inputs cancel obsolete work and discard its results. Cancellation may wait for a currently dispatched GPU operation to finish, then discards that result. No network access is used.
 
@@ -26,7 +26,7 @@ First-pass support requires a valid finished convex design, editable integer-ind
 
 Let the bottom and top girdle elevations be `b` and `t`. Leave XY unchanged. Below `b`, set `z' = b + pavilion_ratio * (z-b)`. Above `t`, set `z' = t + crown_ratio * (z-t)`. Leave the girdle unchanged. Thus `tan(new_angle) = ratio * tan(old_angle)` while each rim stays fixed. A factor above 100% makes its side taller/steeper. The table follows the crown mapping. Girdle width, outline, rim elevations, teeth, gear, IDs, construction/instruction order and original rough dimensions remain unchanged. This is separate from uniform scaling or resizing the rough.
 
-Transform plane normals/offsets analytically, then regenerate. Resolve stored vertex meets to their exact mapped targets. For edge meets, recalculate the oriented fraction or physical millimeters on the mapped reference edge while preserving the target point. Restore relationships and regenerate again. Compare the actual visible vertices with all mapped source vertices in both directions. Reject candidates with rough overflow, disappearing tiers, changed topology or relationships that cannot transfer exactly. Never silently drop or guess a link. This strict subset is a known limitation of this increment; full source Manual Optimizer geometry parity remains partial.
+Transform plane normals/offsets analytically, then regenerate. Resolve stored vertex meets to their exact mapped targets. For edge meets, recalculate the oriented fraction or physical millimeters on the mapped reference edge while preserving the target point. Restore relationships and regenerate again. Compare the actual visible vertices with all mapped source vertices in both directions. Reject candidates with rough overflow, disappearing tiers, changed topology or relationships that cannot transfer exactly. Never silently drop or guess a link. This strict subset is a known limitation.
 
 ## Implementation and verification
 

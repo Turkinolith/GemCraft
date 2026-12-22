@@ -8,4 +8,4 @@ Bounds: 64 MiB index, 100,000 records, 32 libraries, 512 MiB per library, 100,00
 
 GemCad's original manual documents local DLIST.DBF search and index-only collections: https://gemcad.com/downloads/gemcadman.pdf
 
-Synthetic independent fixtures verify DBF/STO lookup, bounds and ASC import. No authentic DataVue collection is bundled or available for acceptance testing. Real-world payload/encoding variants and all reference filter categories remain M5 review gaps; this is a bounded first implementation, not a claim of complete collection interoperability.
+Synthetic independent fixtures verify DBF/STO lookup, bounds and ASC import. No DataVue collection is bundled. Real-world payload and encoding variants may not all be supported.

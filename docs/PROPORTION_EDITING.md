@@ -1,4 +1,4 @@
-# M5.1 proportion editing — 0.5.0-m5.1.0
+# Proportion editing
 
 Use **Edit > Resize girdle…** or **Edit > Crown / pavilion tangent ratios…** outside a tier/meetpoint edit. These tools operate on committed tiers and show a draft in both the cutting viewport and detailed render. Nothing is committed until **Apply transform**; **Cancel** discards the draft. Applying clears the pending cut and makes one undo step. An unchanged preview adds no step. Saving the resulting design preserves its relationships and shared material; undo history remains session-only.
 
